@@ -1,0 +1,129 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/Badge";
+import { Card } from "@/components/ui/Card";
+import { LinkButton } from "@/components/ui/Button";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { SourceReferencePanel } from "@/components/SourceReferencePanel";
+import { dictionary, topics } from "@/content/site";
+import { getLocale, locales } from "@/lib/i18n";
+
+type TopicDetailPageProps = {
+  params: Promise<{
+    locale: string;
+    slug: string;
+  }>;
+};
+
+export function generateStaticParams() {
+  return locales.flatMap((locale) =>
+    topics.map((topic) => ({
+      locale,
+      slug: topic.slug,
+    })),
+  );
+}
+
+export async function generateMetadata({ params }: TopicDetailPageProps) {
+  const { locale: localeParam, slug } = await params;
+  const locale = getLocale(localeParam);
+  const topic = topics.find((item) => item.slug === slug);
+
+  if (!topic) {
+    return {
+      title: "Topic not found",
+    };
+  }
+
+  return {
+    title: topic.title[locale],
+    description: topic.summary[locale],
+  };
+}
+
+export default async function TopicDetailPage({ params }: TopicDetailPageProps) {
+  const { locale: localeParam, slug } = await params;
+  const locale = getLocale(localeParam);
+  const topic = topics.find((item) => item.slug === slug);
+
+  if (!topic) {
+    notFound();
+  }
+
+  const copy = dictionary[locale];
+
+  return (
+    <article className="mx-auto max-w-5xl px-6 py-16 lg:px-8">
+      <Link
+        href={`/${locale}/topics`}
+        className="text-sm font-bold text-amber-700 hover:text-amber-800"
+      >
+        {dictionary[locale].common.backToTopics}
+      </Link>
+      <Card padding="lg" className="mt-6 shadow-xl shadow-amber-100">
+        <SectionHeader
+          eyebrow={copy.common.guide}
+          title={topic.title[locale]}
+          subtitle={topic.summary[locale]}
+        />
+      </Card>
+
+      <div className="mt-8 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <Card as="section" className="bg-amber-50">
+          <h2 className="text-2xl font-black text-slate-950">
+            {copy.topics.whyItMatters}
+          </h2>
+          <p className="mt-4 leading-7 text-slate-700">
+            {topic.whyItMatters[locale]}
+          </p>
+        </Card>
+
+        <Card as="section">
+          <h2 className="text-2xl font-black text-slate-950">
+            {copy.topics.firstSteps}
+          </h2>
+          <ol className="mt-5 grid gap-3">
+            {topic.steps[locale].map((step, index) => (
+              <li key={step} className="flex gap-3 text-slate-700">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-slate-950 text-xs font-black text-white">
+                  {index + 1}
+                </span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </Card>
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <Card as="section">
+          <h2 className="text-2xl font-black text-slate-950">
+            {copy.topics.documents}
+          </h2>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {topic.documents[locale].map((document) => (
+              <Badge key={document} variant="neutral" className="text-sm">{document}</Badge>
+            ))}
+          </div>
+        </Card>
+
+        <Card as="section" variant="dark">
+          <h2 className="text-2xl font-black">{copy.topics.experts}</h2>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {topic.expertTypes[locale].map((expert) => (
+              <Badge key={expert} variant="inverse" className="text-sm">{expert}</Badge>
+            ))}
+          </div>
+          <LinkButton
+            href={`/${locale}/expert-help`}
+            variant="accent"
+            className="mt-6"
+          >
+            {dictionary[locale].nav.expertHelp}
+          </LinkButton>
+        </Card>
+      </div>
+      <SourceReferencePanel locale={locale} content={topic} />
+    </article>
+  );
+}

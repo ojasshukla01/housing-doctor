@@ -1,0 +1,19 @@
+{
+  "name": "Housing Doctor",
+  "short_name": "Housing Doctor",
+  "description": "Guidance and expert help for Maharashtra cooperative housing societies.",
+  "start_url": "/en",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#0f172a",
+  "categories": ["education", "business", "productivity"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
