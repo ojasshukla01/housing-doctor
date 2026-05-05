@@ -98,7 +98,7 @@ export function SourceReferencePanel({
     <Card as="section" className="mt-8 border-slate-200">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <Badge variant={statusVariant}>
+          <Badge variant="outline">
             {labels.status[content.verificationStatus]}
           </Badge>
           <h2 className="mt-4 text-3xl font-black text-slate-950">
@@ -108,7 +108,7 @@ export function SourceReferencePanel({
             {labels.subtitle}
           </p>
         </div>
-        <p className="rounded-2xl bg-stone-50 px-4 py-3 text-sm font-bold text-slate-600">
+        <p className="rounded-2xl bg-slate-50 px-4 py-3 text-sm font-bold text-slate-600">
           {labels.lastReviewed}: {content.lastReviewedAt}
         </p>
       </div>
@@ -121,13 +121,13 @@ export function SourceReferencePanel({
           return (
             <article
               key={`${reference.sourceId}-${reference.sections.join("-")}`}
-              className="rounded-3xl border border-slate-100 bg-stone-50 p-5"
+              className="rounded-3xl border border-slate-100 bg-slate-50 p-5 transition-colors hover:bg-slate-100"
             >
               <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">
+                  <Badge variant="primary" className="uppercase tracking-[0.16em]">
                     {labels.source}
-                  </p>
+                  </Badge>
                   <h3 className="mt-2 text-lg font-black text-slate-950">
                     {source?.title ?? reference.sourceId}
                   </h3>
@@ -157,7 +157,7 @@ export function SourceReferencePanel({
                   </p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {reference.sections.map((section) => (
-                      <Badge key={section} variant="neutral">
+                      <Badge key={section} variant="outline">
                         {section}
                       </Badge>
                     ))}
@@ -177,7 +177,7 @@ export function SourceReferencePanel({
         })}
       </div>
 
-      <p className="mt-5 rounded-2xl bg-amber-50 px-4 py-3 text-sm font-semibold leading-6 text-amber-900">
+      <p className="mt-5 rounded-2xl bg-blue-50 px-4 py-3 text-sm font-semibold leading-6 text-blue-900">
         {content.reviewNote[locale]} {labels.disclaimer}
       </p>
     </Card>

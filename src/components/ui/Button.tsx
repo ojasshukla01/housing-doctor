@@ -7,9 +7,9 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: "bg-slate-950 text-white shadow-sm shadow-slate-200 hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-lg hover:shadow-slate-200",
-  accent: "bg-amber-400 text-slate-950 shadow-sm shadow-amber-200 hover:-translate-y-0.5 hover:bg-amber-500 hover:shadow-lg hover:shadow-amber-200",
+  accent: "bg-blue-600 text-white shadow-lg shadow-blue-500/20 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-xl hover:shadow-blue-500/30",
   secondary:
-    "border border-slate-200 bg-white text-slate-950 shadow-sm hover:-translate-y-0.5 hover:border-amber-300 hover:bg-amber-50 hover:shadow-lg hover:shadow-amber-100",
+    "border border-slate-200 bg-white text-slate-950 shadow-sm hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50 hover:shadow-lg hover:shadow-blue-100",
   ghost: "text-slate-700 hover:bg-white hover:text-slate-950",
   inverse:
     "border border-white/20 text-white hover:-translate-y-0.5 hover:bg-white/10 hover:border-white/30",
@@ -40,7 +40,7 @@ function buttonClassName(
   className?: string,
 ) {
   return cn(
-    "inline-flex items-center justify-center rounded-full text-center font-black focus:outline-none focus:ring-4 focus:ring-amber-100",
+    "inline-flex items-center justify-center rounded-full text-center font-black focus:outline-none focus:ring-4 focus:ring-blue-100",
     variantClasses[variant],
     sizeClasses[size],
     className,

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Devanagari } from "next/font/google";
+import { Toaster } from "sonner";
+import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/jsonLd";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -42,8 +44,8 @@ export const metadata: Metadata = {
     locale: "en_IN",
   },
   icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
+    icon: "/icon.png",
+    apple: "/icon.png",
   },
 };
 
@@ -55,9 +57,25 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} ${notoDevanagari.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-stone-50 text-slate-950">{children}</body>
+      <body className="min-h-full bg-slate-50 text-slate-950">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildWebSiteSchema()),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildOrganizationSchema()),
+          }}
+        />
+        {children}
+        <Toaster position="top-center" richColors />
+      </body>
     </html>
   );
 }

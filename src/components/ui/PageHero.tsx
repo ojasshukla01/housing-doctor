@@ -24,12 +24,12 @@ export function PageHero({
     <section
       className={cn(
         "relative overflow-hidden",
-        inverse ? "bg-slate-950 text-white" : "bg-stone-50",
+        inverse ? "bg-slate-950 text-white" : "bg-slate-50",
         className,
       )}
     >
       {!inverse ? (
-        <div className="absolute inset-x-0 top-0 -z-10 h-80 bg-gradient-to-b from-amber-100 to-transparent" />
+        <div className="absolute inset-x-0 top-0 -z-10 h-80 bg-gradient-to-b from-blue-100 to-transparent" />
       ) : null}
       <div
         className={cn(
@@ -43,8 +43,8 @@ export function PageHero({
               className={cn(
                 "inline-flex rounded-full px-4 py-2 text-sm font-bold shadow-sm",
                 inverse
-                  ? "bg-white/10 text-amber-200"
-                  : "bg-white text-amber-700",
+                  ? "bg-white/10 text-blue-200"
+                  : "bg-white text-blue-700",
               )}
             >
               {eyebrow}

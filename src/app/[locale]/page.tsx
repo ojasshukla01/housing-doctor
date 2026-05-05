@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { TopicCard } from "@/components/TopicCard";
+import { CTASection } from "@/components/CTASection";
 import { Card } from "@/components/ui/Card";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
@@ -20,6 +22,16 @@ type HomePageProps = {
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
+  const { locale: localeParam } = await params;
+  const locale = getLocale(localeParam);
+  const copy = dictionary[locale];
+  return {
+    title: copy.home.title,
+    description: copy.home.subtitle,
+  };
 }
 
 export default async function LocaleHomePage({ params }: HomePageProps) {
@@ -44,7 +56,7 @@ export default async function LocaleHomePage({ params }: HomePageProps) {
           </>
         }
         aside={
-          <Card className="shadow-2xl shadow-amber-100">
+          <Card className="shadow-2xl shadow-blue-100">
             <p className="text-sm font-bold uppercase tracking-[0.24em] text-slate-500">
               {copy.common.launchFocus}
             </p>
@@ -85,7 +97,7 @@ export default async function LocaleHomePage({ params }: HomePageProps) {
                 <p className="mt-3 text-sm leading-6 text-slate-600">
                   {item.summary[locale]}
                 </p>
-                <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm font-semibold leading-6 text-amber-900">
+                <p className="mt-4 rounded-2xl bg-blue-50 px-4 py-3 text-sm font-semibold leading-6 text-blue-900">
                   {item.bestFor[locale]}
                 </p>
               </div>
@@ -107,47 +119,13 @@ export default async function LocaleHomePage({ params }: HomePageProps) {
           subtitle={copy.home.categoriesSubtitle}
         />
         <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {topics.map((topic) => (
-            <TopicCard key={topic.slug} locale={locale} topic={topic} />
+          {topics.map((topic, index) => (
+            <TopicCard key={topic.slug} locale={locale} topic={topic} index={index} />
           ))}
         </div>
       </section>
 
-      <section className="bg-amber-100/60">
-        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
-          <div>
-            <h2 className="text-4xl font-black tracking-tight text-slate-950">
-              {copy.home.expertTitle}
-            </h2>
-            <p className="mt-4 text-lg leading-8 text-slate-700">
-              {copy.home.expertSubtitle}
-            </p>
-            <LinkButton
-              href={`/${locale}/expert-help`}
-              className="mt-8"
-              size="lg"
-            >
-              {copy.home.secondaryCta}
-            </LinkButton>
-          </div>
-          <div className="grid gap-4">
-            {faqs.slice(0, 3).map((faq) => (
-              <Card
-                as="article"
-                key={faq.question.en}
-                className="shadow-sm shadow-amber-200"
-              >
-                <p className="text-lg font-black text-slate-950">
-                  {faq.question[locale]}
-                </p>
-                <p className="mt-3 text-sm leading-6 text-slate-600">
-                  {faq.answer[locale]}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CTASection locale={locale} />
     </>
   );
 }

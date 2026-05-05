@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   authRoles,
@@ -10,6 +11,7 @@ import {
 } from "@/content/platform";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import { CTASection } from "@/components/CTASection";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -24,6 +26,16 @@ type PlatformPageProps = {
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({ params }: PlatformPageProps): Promise<Metadata> {
+  const { locale: localeParam } = await params;
+  const locale = getLocale(localeParam);
+  const pageCopy = platformPageCopy[locale];
+  return {
+    title: pageCopy.title,
+    description: pageCopy.subtitle,
+  };
 }
 
 export default async function PlatformPage({ params }: PlatformPageProps) {
@@ -64,7 +76,7 @@ export default async function PlatformPage({ params }: PlatformPageProps) {
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {module.features[locale].map((feature) => (
-                    <Badge key={feature} variant="inverse">
+                    <Badge key={feature} variant="secondary">
                       {feature}
                     </Badge>
                   ))}
@@ -94,7 +106,7 @@ export default async function PlatformPage({ params }: PlatformPageProps) {
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {item.inclusions[locale].map((inclusion) => (
-                  <Badge key={inclusion}>
+                  <Badge key={inclusion} variant="secondary">
                     {inclusion}
                   </Badge>
                 ))}
@@ -104,7 +116,7 @@ export default async function PlatformPage({ params }: PlatformPageProps) {
         </div>
       </section>
 
-      <section className="bg-amber-100/70">
+      <section className="bg-blue-100/70">
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
@@ -119,7 +131,7 @@ export default async function PlatformPage({ params }: PlatformPageProps) {
                 <Link
                   key={module.slug}
                   href={`/${locale}/dashboard#${module.slug}`}
-                  className="rounded-2xl bg-white p-4 text-sm font-bold text-slate-800 shadow-sm hover:text-amber-700"
+                  className="rounded-2xl bg-white p-4 text-sm font-bold text-slate-800 shadow-sm hover:text-blue-700"
                 >
                   {moduleCopy[module.slug].title}
                 </Link>
@@ -150,8 +162,8 @@ export default async function PlatformPage({ params }: PlatformPageProps) {
               </p>
             </Card>
           </div>
-          <Card className="mt-8 shadow-sm shadow-amber-200">
-            <p className="text-sm font-bold uppercase tracking-[0.24em] text-amber-800">
+          <Card className="mt-8 shadow-sm shadow-blue-200">
+            <p className="text-sm font-bold uppercase tracking-[0.24em] text-blue-800">
               {pageCopy.roleEyebrow}
             </p>
             <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -172,15 +184,9 @@ export default async function PlatformPage({ params }: PlatformPageProps) {
               ))}
             </div>
           </Card>
-          <LinkButton
-            href={`/${locale}/expert-help`}
-            className="mt-8"
-            size="lg"
-          >
-            {copy.nav.expertHelp}
-          </LinkButton>
         </div>
       </section>
+      <CTASection locale={locale} />
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { useTransition, useState, useMemo, useRef } from "react";
 import {
   dashboardDemoCopy,
   dashboardModuleCopy,
@@ -12,26 +12,47 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { FormField, SelectInput, TextInput } from "@/components/ui/FormField";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { toast } from "sonner";
 import type { Locale } from "@/lib/i18n";
+import { createDashboardRecord } from "@/app/actions";
+import type { dashboardRecords } from "@/db/schema";
 
 type SocietyDashboardDemoProps = {
   locale: Locale;
   modules: DashboardModule[];
+  initialDbRecords: Array<typeof dashboardRecords.$inferSelect>;
 };
 
 type RecordsByModule = Record<string, DashboardRecord[]>;
 
-function createInitialRecords(modules: DashboardModule[]): RecordsByModule {
-  return modules.reduce<RecordsByModule>((records, module) => {
-    records[module.slug] = module.records;
-    return records;
-  }, {});
+function createInitialRecords(modules: DashboardModule[], dbRecords: Array<typeof dashboardRecords.$inferSelect>): RecordsByModule {
+  const recordsMap: RecordsByModule = {};
+  
+  modules.forEach((module) => {
+    const dbDocs = dbRecords
+      .filter((r) => r.moduleSlug === module.slug)
+      .map((r) => ({
+        id: r.id,
+        title: r.title,
+        meta: r.meta,
+        status: r.status,
+      }));
+    // If DB has records for this module, use them. Otherwise, fall back to static demo data.
+    recordsMap[module.slug] = dbDocs.length > 0 ? dbDocs : module.records;
+  });
+
+  return recordsMap;
 }
 
-export function SocietyDashboardDemo({ locale, modules }: SocietyDashboardDemoProps) {
+export function SocietyDashboardDemo({ locale, modules, initialDbRecords }: SocietyDashboardDemoProps) {
+  const formRef = useRef<HTMLFormElement>(null);
   const [activeSlug, setActiveSlug] = useState(modules[0]?.slug ?? "");
+  const [isPending, startTransition] = useTransition();
+
+  // We still keep local state for optimistic UI updates
   const [records, setRecords] = useState<RecordsByModule>(() =>
-    createInitialRecords(modules),
+    createInitialRecords(modules, initialDbRecords),
   );
   const activeModule = useMemo(
     () => modules.find((module) => module.slug === activeSlug) ?? modules[0],
@@ -49,24 +70,22 @@ export function SocietyDashboardDemo({ locale, modules }: SocietyDashboardDemoPr
       ),
     ).length;
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!activeModule) return;
 
-    if (!activeModule) {
-      return;
-    }
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
-    const formData = new FormData(event.currentTarget);
     const title = String(formData.get("title") ?? "").trim();
     const meta = String(formData.get("meta") ?? "").trim();
     const status = String(formData.get("status") ?? "").trim();
 
-    if (!title || !meta || !status) {
-      return;
-    }
+    if (!title || !meta || !status) return;
 
-    const record: DashboardRecord = {
-      id: `${activeModule.slug}-${Date.now()}`,
+    // Optimistic update
+    const newRecord: DashboardRecord = {
+      id: `${activeModule.slug}-temp-${Date.now()}`,
       title,
       meta,
       status,
@@ -74,9 +93,23 @@ export function SocietyDashboardDemo({ locale, modules }: SocietyDashboardDemoPr
 
     setRecords((current) => ({
       ...current,
-      [activeModule.slug]: [record, ...(current[activeModule.slug] ?? [])],
+      [activeModule.slug]: [newRecord, ...(current[activeModule.slug] ?? [])],
     }));
-    event.currentTarget.reset();
+
+    formData.append("moduleSlug", activeModule.slug);
+    
+    // Reset form immediately
+    formRef.current?.reset();
+
+    // Call server action
+    startTransition(async () => {
+      const result = await createDashboardRecord(formData);
+      if (result?.error) {
+        toast.error(result.error);
+      } else {
+        toast.success("Record created successfully!");
+      }
+    });
   }
 
   if (!activeModule || !activeCopy) {
@@ -95,9 +128,9 @@ export function SocietyDashboardDemo({ locale, modules }: SocietyDashboardDemoPr
               {copy.demoRecords}
             </p>
           </Card>
-          <Card variant="soft" padding="sm" className="rounded-2xl bg-amber-100 text-slate-950">
+          <Card variant="soft" padding="sm" className="rounded-2xl bg-blue-100 text-slate-950">
             <p className="text-3xl font-black">{totalOpenItems}</p>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-800">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-800">
               {copy.actionItems}
             </p>
           </Card>
@@ -110,8 +143,8 @@ export function SocietyDashboardDemo({ locale, modules }: SocietyDashboardDemoPr
               onClick={() => setActiveSlug(module.slug)}
               className={`rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${
                 module.slug === activeModule.slug
-                  ? "bg-amber-300 text-slate-950"
-                  : "bg-stone-50 text-slate-700 hover:bg-amber-50"
+                  ? "bg-blue-300 text-slate-950"
+                  : "bg-slate-50 text-slate-700 hover:bg-blue-50"
               }`}
             >
               <span className="block">{moduleCopy[module.slug].title}</span>
@@ -123,7 +156,7 @@ export function SocietyDashboardDemo({ locale, modules }: SocietyDashboardDemoPr
         </div>
       </Card>
 
-      <Card as="section" id={activeModule.slug} className="shadow-xl shadow-amber-100/70">
+      <Card as="section" id={activeModule.slug} className="shadow-xl shadow-blue-100/70">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <SectionHeader
             eyebrow={copy.eyebrow}
@@ -131,14 +164,16 @@ export function SocietyDashboardDemo({ locale, modules }: SocietyDashboardDemoPr
             subtitle={activeCopy.summary}
             className="max-w-2xl"
           />
-          <Badge variant="neutral" className="text-sm">
+          <Badge variant="outline">
             {copy.sessionOnly}
           </Badge>
         </div>
 
         <form
+          ref={formRef}
           onSubmit={handleSubmit}
-          className="mt-8 grid gap-4 rounded-3xl bg-stone-50 p-5 lg:grid-cols-[1fr_1fr_0.7fr_auto]"
+          key={activeModule.slug} // Reset form on tab change
+          className="mt-8 grid gap-4 rounded-3xl bg-slate-50 p-5 lg:grid-cols-[1fr_1fr_0.7fr_auto]"
         >
           {activeModule.fields.map((field, index) => {
             if (field.type === "select") {
@@ -167,13 +202,21 @@ export function SocietyDashboardDemo({ locale, modules }: SocietyDashboardDemoPr
               </FormField>
             );
           })}
-          <Button type="submit" className="self-end rounded-2xl">
-            {activeCopy.actionLabel}
+          <Button type="submit" className="self-end rounded-2xl" disabled={isPending}>
+            {isPending ? "..." : activeCopy.actionLabel}
           </Button>
         </form>
 
-        <div className="mt-6 grid gap-3">
-          {activeRecords.map((record) => (
+        {activeRecords.length === 0 ? (
+          <div className="mt-6">
+            <EmptyState
+              title={`No ${activeCopy.title.toLowerCase()}`}
+              description="Use the form above to add your first record to this module."
+            />
+          </div>
+        ) : (
+          <div className="mt-6 grid gap-3">
+            {activeRecords.map((record) => (
             <Card
               as="article"
               key={record.id}
@@ -188,12 +231,13 @@ export function SocietyDashboardDemo({ locale, modules }: SocietyDashboardDemoPr
                   {record.meta}
                 </p>
               </div>
-              <Badge className="uppercase tracking-[0.16em]">
+              <Badge variant="primary" className="uppercase tracking-[0.16em]">
                 {record.status}
               </Badge>
             </Card>
           ))}
         </div>
+        )}
       </Card>
     </div>
   );

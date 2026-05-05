@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafaf9;
+  --background: #f8fafc;
   --foreground: #0f172a;
   --brand-navy: #0f172a;
-  --brand-gold: #f59e0b;
-  --brand-cream: #fffbeb;
+  --brand-blue: #2563eb;
+  --brand-sky: #f0f9ff;
   --brand-surface: #ffffff;
-  --brand-border: #fde68a;
+  --brand-border: #e2e8f0;
 }
 
 @theme inline {
@@ -45,8 +45,8 @@ body {
 }
 
 ::selection {
-  background: #fde68a;
-  color: #0f172a;
+  background: #bfdbfe;
+  color: #1e3a8a;
 }
 
 a,

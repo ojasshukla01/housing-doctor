@@ -30,7 +30,7 @@ export function SectionHeader({
         <p
           className={cn(
             "text-sm font-bold uppercase tracking-[0.24em]",
-            inverse ? "text-amber-300" : "text-amber-700",
+            inverse ? "text-blue-300" : "text-blue-700",
           )}
         >
           {eyebrow}

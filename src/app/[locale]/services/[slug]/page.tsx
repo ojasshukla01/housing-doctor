@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Card } from "@/components/ui/Card";
 import { LinkButton } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SourceReferencePanel } from "@/components/SourceReferencePanel";
+import { CTASection } from "@/components/CTASection";
 import { serviceDetailCopy, services } from "@/content/platform";
 import { dictionary } from "@/content/site";
 import { getLocale, locales } from "@/lib/i18n";
@@ -57,15 +59,17 @@ export default async function ServiceDetailPage({
   const detailCopy = serviceDetailCopy[locale];
 
   return (
+    <>
     <article className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-      <Link
-        href={`/${locale}/services`}
-        className="text-sm font-bold text-amber-700 hover:text-amber-800"
-      >
-        {detailCopy.back}
-      </Link>
+      <Breadcrumbs
+        locale={locale}
+        crumbs={[
+          { label: copy.nav.services, href: `/${locale}/services` },
+          { label: service.title[locale], href: `/${locale}/services/${service.slug}` },
+        ]}
+      />
       <div className="mt-6 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-        <Card as="section" variant="dark" padding="lg" className="shadow-xl shadow-amber-100">
+        <Card as="section" variant="dark" padding="lg" className="shadow-xl shadow-blue-100">
           <SectionHeader
             eyebrow={detailCopy.eyebrow}
             title={service.title[locale]}
@@ -91,7 +95,7 @@ export default async function ServiceDetailPage({
               {service.outcomes[locale].map((outcome) => (
                 <p
                   key={outcome}
-                  className="rounded-2xl bg-amber-50 px-4 py-3 text-sm font-bold text-slate-700"
+                  className="rounded-2xl bg-blue-50 px-4 py-3 text-sm font-bold text-slate-700"
                 >
                   {outcome}
                 </p>
@@ -105,7 +109,7 @@ export default async function ServiceDetailPage({
               </h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {service.documents[locale].map((document) => (
-                  <Badge key={document} variant="neutral">{document}</Badge>
+                  <Badge key={document} variant="outline">{document}</Badge>
                 ))}
               </div>
             </Card>
@@ -115,7 +119,7 @@ export default async function ServiceDetailPage({
               </h2>
               <div className="mt-4 flex flex-wrap gap-2">
                 {service.experts[locale].map((expert) => (
-                  <Badge key={expert} variant="dark">{expert}</Badge>
+                  <Badge key={expert} variant="primary">{expert}</Badge>
                 ))}
               </div>
             </Card>
@@ -129,8 +133,8 @@ export default async function ServiceDetailPage({
         </h2>
         <ol className="mt-6 grid gap-4 md:grid-cols-2">
           {service.process[locale].map((step, index) => (
-            <li key={step} className="flex gap-4 rounded-3xl bg-stone-50 p-5">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-amber-300 text-sm font-black text-slate-950">
+            <li key={step} className="flex gap-4 rounded-3xl bg-slate-50 p-5">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-blue-300 text-sm font-black text-slate-950">
                 {index + 1}
               </span>
               <span className="font-semibold leading-7 text-slate-700">{step}</span>
@@ -140,5 +144,7 @@ export default async function ServiceDetailPage({
       </Card>
       <SourceReferencePanel locale={locale} content={service} />
     </article>
+    <CTASection locale={locale} />
+    </>
   );
 }

@@ -12,7 +12,7 @@ export function SiteFooter({ locale }: SiteFooterProps) {
   const copy = dictionary[locale];
 
   return (
-    <footer className="border-t border-slate-800 bg-slate-950 text-white">
+    <footer className="border-t border-slate-200 bg-slate-950 text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 lg:grid-cols-[1.4fr_1fr] lg:px-8">
         <div>
           <BrandMark locale={locale} inverse />
@@ -21,27 +21,29 @@ export function SiteFooter({ locale }: SiteFooterProps) {
           </p>
         </div>
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-200">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-200">
             {copy.common.serviceAreas}
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             {serviceAreas.map((area) => (
               <Badge
                 key={area}
-                variant="inverse"
-                className="bg-white/10 text-sm text-slate-100 ring-1 ring-white/10"
+                variant="dark"
+                className="border border-white/10 ring-1 ring-white/5"
               >
                 {area}
               </Badge>
             ))}
           </div>
-          <LinkButton
-            href={`/${locale}/expert-help`}
-            variant="accent"
-            className="mt-5"
-          >
-            {copy.nav.expertHelp}
-          </LinkButton>
+          <div className="mt-8">
+            <LinkButton
+              href={`/${locale}/expert-help`}
+              variant="accent"
+              size="md"
+            >
+              {copy.nav.expertHelp}
+            </LinkButton>
+          </div>
         </div>
       </div>
     </footer>

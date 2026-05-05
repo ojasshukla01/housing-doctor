@@ -13,7 +13,7 @@ type FormFieldProps = {
 };
 
 const controlClassName =
-  "w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 font-medium outline-none transition focus:border-amber-400 focus:ring-4 focus:ring-amber-100";
+  "w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 font-medium outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100";
 
 export function FormField({ label, children, className }: FormFieldProps) {
   return (
