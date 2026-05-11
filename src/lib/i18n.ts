@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module lib/i18n
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 export const locales = ["en", "mr", "hi"] as const;
 
 export type Locale = (typeof locales)[number];

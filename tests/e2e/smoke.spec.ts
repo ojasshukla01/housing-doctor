@@ -32,6 +32,7 @@ for (const route of routes) {
 
 test("mobile menu exposes primary navigation", async ({ page }) => {
   await page.goto("/en");
+  await page.waitForLoadState("domcontentloaded");
 
   const width = page.viewportSize()?.width ?? 1280;
 
@@ -40,9 +41,21 @@ test("mobile menu exposes primary navigation", async ({ page }) => {
     return;
   }
 
-  await page.waitForTimeout(500);
-  await page.getByText("Menu", { exact: true }).click();
-  await expect(page.getByRole("link", { name: "Platform", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Services", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Dashboard", exact: true })).toBeVisible();
+  const details = page.getByTestId("mobile-menu-details");
+  const toggle = page.getByTestId("mobile-menu-toggle");
+  await expect(toggle).toBeVisible();
+  await toggle.click();
+  await expect(details).toHaveAttribute("open", "");
+
+  const mobileNav = page.locator("#mobile-navigation");
+  await expect(mobileNav).toBeVisible();
+  await expect(
+    mobileNav.getByRole("link", { name: "Platform", exact: true }),
+  ).toBeVisible();
+  await expect(
+    mobileNav.getByRole("link", { name: "Services", exact: true }),
+  ).toBeVisible();
+  await expect(
+    mobileNav.getByRole("link", { name: "Dashboard", exact: true }),
+  ).toBeVisible();
 });

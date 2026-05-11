@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module content/legalSources
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type { Locale } from "@/lib/i18n";
 
 export type VerificationStatus =
@@ -72,6 +78,15 @@ export const legalSources: LegalSource[] = [
     sourceType: "statute",
     url: "https://mahasahakar.maharashtra.gov.in/en/online-deemed-conveyance-management-system/",
     note: "Used for high-level deemed conveyance context. Final filing should be verified against the current MOFA text and competent authority requirements.",
+  },
+  {
+    id: "rera-2016",
+    title: "Real Estate (Regulation and Development) Act, 2016",
+    publisher: "India Code / Government of India",
+    sourceType: "statute",
+    url: "https://www.indiacode.nic.in/handle/123456789/2158?view_type=browse",
+    versionDate: "2016-03-25",
+    note: "National RERA framework for promoters, allottees, and association formation. Confirm amendments, Maharashtra RERA rules, and MahaRERA portal forms for filing.",
   },
   {
     id: "society-specific-bylaws",

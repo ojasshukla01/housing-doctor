@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module components/ui/Button
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";

@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module __tests__/legalSources.test
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import { describe, expect, it } from "vitest";
 import { getSourceReferenceHref, legalSources } from "@/content/legalSources";
 import { services } from "@/content/platform";

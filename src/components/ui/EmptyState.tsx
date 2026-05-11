@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module components/ui/EmptyState
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import { FolderOpen } from "lucide-react";
 
 type EmptyStateProps = {

@@ -1,0 +1,6 @@
+/**
+ * @fileoverview <One line: what this file does.>
+ * @module <e.g. components/dashboard/Panel or lib/authz>
+ * Housing Doctor — proprietary application source
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */

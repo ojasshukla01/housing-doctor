@@ -1,7 +1,13 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module app/layout
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono, Noto_Sans_Devanagari } from "next/font/google";
 import { Toaster } from "sonner";
-import { buildOrganizationSchema, buildWebSiteSchema } from "@/lib/jsonLd";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -61,17 +67,17 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${notoDevanagari.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full bg-slate-50 text-slate-950">
-        <script
+        <Script
+          id="jsonld-website"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(buildWebSiteSchema()),
-          }}
+          src="/jsonld/website"
+          strategy="beforeInteractive"
         />
-        <script
+        <Script
+          id="jsonld-organization"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(buildOrganizationSchema()),
-          }}
+          src="/jsonld/organization"
+          strategy="beforeInteractive"
         />
         {children}
         <Toaster position="top-center" richColors />

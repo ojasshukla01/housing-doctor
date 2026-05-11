@@ -1,5 +1,12 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module app/[locale]/page
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type { Metadata } from "next";
 import { TopicCard } from "@/components/TopicCard";
+import { EducateExpertCallout } from "@/components/EducateExpertCallout";
 import { CTASection } from "@/components/CTASection";
 import { Card } from "@/components/ui/Card";
 import { LinkButton } from "@/components/ui/Button";
@@ -7,7 +14,6 @@ import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import {
   dictionary,
-  faqs,
   sectionGuide,
   serviceAreas,
   topics,
@@ -118,14 +124,26 @@ export default async function LocaleHomePage({ params }: HomePageProps) {
           title={copy.home.categoriesTitle}
           subtitle={copy.home.categoriesSubtitle}
         />
+        <div className="mx-auto mt-10 max-w-3xl">
+          <EducateExpertCallout
+            locale={locale}
+            utm={{
+              utm_source: "housing_doctor_site",
+              utm_medium: "home_topics",
+            }}
+          />
+        </div>
         <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {topics.map((topic, index) => (
-            <TopicCard key={topic.slug} locale={locale} topic={topic} index={index} />
+          {topics.map((topic) => (
+            <TopicCard key={topic.slug} locale={locale} topic={topic} />
           ))}
         </div>
       </section>
 
-      <CTASection locale={locale} />
+      <CTASection
+        locale={locale}
+        utm={{ utm_source: "housing_doctor_site", utm_medium: "home_footer" }}
+      />
     </>
   );
 }

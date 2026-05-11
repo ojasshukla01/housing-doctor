@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module components/ui/FormField
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type {
   InputHTMLAttributes,
   ReactNode,

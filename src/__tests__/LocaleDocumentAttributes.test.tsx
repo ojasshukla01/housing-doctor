@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module __tests__/LocaleDocumentAttributes.test
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { LocaleDocumentAttributes } from "@/components/LocaleDocumentAttributes";

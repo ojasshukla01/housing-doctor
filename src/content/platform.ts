@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module content/platform
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type { Locale } from "@/lib/i18n";
 import type {
   SourceBackedContent,
@@ -78,7 +84,7 @@ export const platformPageCopy = {
     subtitle:
       "Housing Doctor combines practical knowledge, process preparation, expert services, compliance workflows, and society operations into one multilingual PWA for Maharashtra housing societies.",
     servicesCta: "Explore services",
-    dashboardCta: "Try dashboard demo",
+    dashboardCta: "Open society workspace",
     capabilityEyebrow: "Everything in one place",
     capabilityTitle:
       "Built around the real work every housing society needs to manage.",
@@ -87,7 +93,7 @@ export const platformPageCopy = {
     modulesSubtitle:
       "Each service area can connect to operational records: notices, complaints, members, billing, audit files, meetings, and documents.",
     serviceMetric: "service packages ready for expert routing.",
-    moduleMetric: "society operations modules in the demo dashboard.",
+    moduleMetric: "society operations modules in the workspace.",
     languageMetric: "launch languages: English, Marathi, and Hindi.",
     roleEyebrow: "Role-ready architecture",
   },
@@ -97,7 +103,7 @@ export const platformPageCopy = {
     subtitle:
       "हाऊसिंग डॉक्टर महाराष्ट्रातील गृहनिर्माण सोसायटींसाठी माहिती, प्रक्रिया तयारी, तज्ञ सेवा, अनुपालन व ऑपरेशन्स एकाच बहुभाषिक PWA मध्ये आणतो.",
     servicesCta: "सेवा पाहा",
-    dashboardCta: "डॅशबोर्ड डेमो पाहा",
+    dashboardCta: "सोसायटी वर्कस्पेस उघडा",
     capabilityEyebrow: "सर्व काही एकाच ठिकाणी",
     capabilityTitle: "प्रत्येक गृहनिर्माण सोसायटीच्या प्रत्यक्ष कामाभोवती तयार केलेला प्लॅटफॉर्म.",
     modulesEyebrow: "कार्यरत मॉड्यूल्स",
@@ -105,7 +111,7 @@ export const platformPageCopy = {
     modulesSubtitle:
       "प्रत्येक सेवा नोटिस, तक्रारी, सभासद, बिलिंग, ऑडिट फाइल्स, सभा आणि कागदपत्रांशी जोडता येते.",
     serviceMetric: "तज्ञांकडे नेण्यासाठी सेवा पॅकेजेस.",
-    moduleMetric: "डेमो डॅशबोर्डमधील सोसायटी ऑपरेशन्स मॉड्यूल्स.",
+    moduleMetric: "वर्कस्पेसमधील सोसायटी ऑपरेशन्स मॉड्यूल्स.",
     languageMetric: "लाँच भाषा: इंग्रजी, मराठी आणि हिंदी.",
     roleEyebrow: "भूमिकांसाठी तयार रचना",
   },
@@ -115,7 +121,7 @@ export const platformPageCopy = {
     subtitle:
       "हाउसिंग डॉक्टर महाराष्ट्र की हाउसिंग सोसायटियों के लिए जानकारी, प्रक्रिया तैयारी, विशेषज्ञ सेवाएं, कंप्लायंस और ऑपरेशन्स को एक बहुभाषी PWA में लाता है.",
     servicesCta: "सेवाएं देखें",
-    dashboardCta: "डैशबोर्ड डेमो देखें",
+    dashboardCta: "सोसाइटी वर्कस्पेस खोलें",
     capabilityEyebrow: "सब कुछ एक जगह",
     capabilityTitle: "हर हाउसिंग सोसायटी के वास्तविक काम के लिए बनाया गया प्लेटफॉर्म.",
     modulesEyebrow: "वर्किंग मॉड्यूल्स",
@@ -123,7 +129,7 @@ export const platformPageCopy = {
     modulesSubtitle:
       "हर सेवा नोटिस, शिकायत, सदस्य, बिलिंग, ऑडिट फाइल, मीटिंग और दस्तावेज से जुड़ सकती है.",
     serviceMetric: "विशेषज्ञ रूटिंग के लिए सेवा पैकेज.",
-    moduleMetric: "डेमो डैशबोर्ड में सोसायटी ऑपरेशन्स मॉड्यूल.",
+    moduleMetric: "वर्कस्पेस में सोसाइटी ऑपरेशन्स मॉड्यूल.",
     languageMetric: "लॉन्च भाषाएं: अंग्रेजी, मराठी और हिंदी.",
     roleEyebrow: "रोल-रेडी आर्किटेक्चर",
   },
@@ -185,73 +191,612 @@ export const serviceDetailCopy = {
 
 export const dashboardPageCopy = {
   en: {
-    eyebrow: "Society dashboard",
+    eyebrow: "Society workspace",
     title:
-      "A working demo for notices, complaints, members, billing, audit, documents, and meetings.",
+      "Operations for Maharashtra CHS — notices, complaints, register, dues, audit, documents, and meetings.",
     subtitle:
-      "This demo shows the product direction for society operations. Add a record in any module and it appears immediately during your session.",
-    stackEyebrow: "Future production stack",
+      "Secure email sign-in, committee permissions, audited changes, and CSV exports so your MC can run day-to-day society work in one place.",
+    stackEyebrow: "Built for real MC workloads",
+    loginPageTitle: "Sign in",
+    loginHeroTitle: "Sign in to your society workspace",
+    loginHeroSubtitle:
+      "Use the exact email your secretary saved for your flat or committee role. Your workspace permissions come from that registration automatically — there is no separate role picker at sign-in. A signed HTTP-only session cookie is used (secure in production).",
+    loginEmailLabel: "Email on file with your society",
+    loginCta: "Sign in",
+    loginCtaPending: "Signing in…",
+    loginHelpHint:
+      "Too many failed attempts from one network temporarily lock sign-in. Ask your MC to confirm the email they entered for you if problems continue.",
     stackItems: [
-      "Clerk for login and society roles.",
-      "Neon Postgres and Drizzle for real records.",
-      "Vercel Blob for uploaded society documents.",
-      "Payments later for maintenance and paid consultations.",
+      "Signed session cookie with rotating secret in production.",
+      "SQLite (file or Turso) with Drizzle migrations and seed-friendly defaults.",
+      "Resend-powered dues notices; exports rate-limited and audit-logged.",
+      "Role-based access: flat owners see their dues; committee manages directory and billing.",
     ],
   },
   mr: {
-    eyebrow: "सोसायटी डॅशबोर्ड",
-    title: "नोटिस, तक्रारी, सभासद, बिलिंग, ऑडिट, कागदपत्रे आणि सभांसाठी कार्यरत डेमो.",
+    eyebrow: "सोसायटी वर्कस्पेस",
+    title: "महाराष्ट्रातील गृहनिर्माण सोसायटींसाठी — नोटिस, तक्रारी, नोंदी, देयके, ऑडिट, कागदपत्रे आणि सभा.",
     subtitle:
-      "हा डेमो सोसायटी ऑपरेशन्सची दिशा दाखवतो. कोणत्याही मॉड्यूलमध्ये रेकॉर्ड जोडा आणि तो लगेच दिसेल.",
-    stackEyebrow: "भविष्यातील प्रॉडक्शन स्टॅक",
+      "सुरक्षित ईमेल साइन-इन, कमिटी परवानग्या, ऑडिट केलेले बदल आणि CSV निर्यात — सर्व काम एका ठिकाणी.",
+    stackEyebrow: "वास्तविक MC कामासाठी",
+    loginPageTitle: "साइन इन",
+    loginHeroTitle: "तुमच्या सोसायटी वर्कस्पेसमध्ये साइन इन करा",
+    loginHeroSubtitle:
+      "सचिवाने तुमच्या फ्लॅट किंवा कमिटी भूमिकेसाठी जतन केलेला अचूक ईमेल वापरा. परवानग्या त्या नोंदणीवरून आपोआप ठरतात — साइन-इन वेळी वेगळा “role picker” नाही. साइन केलेली HTTP-only सेशन कुकी वापरली जाते (प्रॉडक्शनमध्ये सुरक्षित).",
+    loginEmailLabel: "सोसायटीकडे नोंद असलेला ईमेल",
+    loginCta: "साइन इन",
+    loginCtaPending: "साइन इन होत आहे…",
+    loginHelpHint:
+      "एका नेटवर्कवरून अयशस्वी प्रयत्न जास्त झाल्यास साइन-इन थोड्या वेळासाठी बंद होऊ शकतो. समस्या सुरू असल्यास तुमच्या MC ने टाकलेला ईमेल पुष्टी करा.",
     stackItems: [
-      "लॉगिन आणि सोसायटी भूमिकांसाठी Clerk.",
-      "खऱ्या रेकॉर्डसाठी Neon Postgres आणि Drizzle.",
-      "अपलोड केलेल्या कागदपत्रांसाठी Vercel Blob.",
-      "मेंटेनन्स आणि पेड कन्सल्टेशनसाठी पुढील टप्प्यात पेमेंट्स.",
+      "प्रॉडक्शनमध्ये रोटेटिंग सिक्रेटसह साइन केलेली सेशन कुकी.",
+      "Drizzle सह SQLite (फाइल किंवा Turso).",
+      "Resend देय सूचना; निर्यात रेट-मर्यादित आणि ऑडिट-लॉग केलेल्या.",
+      "भूमिका-आधारित प्रवेश: सभासद त्यांचे देय पाहतात; कमिटी नोंदी व बिलिंग सांभाळते.",
     ],
   },
   hi: {
-    eyebrow: "सोसायटी डैशबोर्ड",
-    title: "नोटिस, शिकायत, सदस्य, बिलिंग, ऑडिट, दस्तावेज और मीटिंग के लिए वर्किंग डेमो.",
+    eyebrow: "सोसाइटी वर्कस्पेस",
+    title: "महाराष्ट्र CHS संचालन — नोटिस, शिकायत, रजिस्टर, देय, ऑडिट, दस्तावेज़ और मीटिंग।",
     subtitle:
-      "यह डेमो सोसायटी ऑपरेशन्स की दिशा दिखाता है. किसी भी मॉड्यूल में रिकॉर्ड जोड़ें और वह तुरंत दिखेगा.",
-    stackEyebrow: "भविष्य का प्रोडक्शन स्टैक",
+      "सुरक्षित ईमेल साइन-इन, कमिटी अनुमतियाँ, ऑडिटेड बदलाव और CSV एक्सपोर्ट — एक ही जगह।",
+    stackEyebrow: "वास्तविक MC कार्य के लिए",
+    loginPageTitle: "साइन इन",
+    loginHeroTitle: "अपने सोसाइटी वर्कस्पेस में साइन इन करें",
+    loginHeroSubtitle:
+      "वही ईमेल इस्तेमाल करें जिसे सचिव ने आपके फ्लैट या कमिटी भूमिका के लिए दर्ज किया है। अनुमतियाँ उसी पंजीकरण से अपने आप बनती हैं — साइन-इन पर अलग “role picker” नहीं। HTTP-only साइंड सेशन कुकी उपयोग होती है (प्रोडक्शन में सुरक्षित)।",
+    loginEmailLabel: "सोसाइटी के पास दर्ज ईमेल",
+    loginCta: "साइन इन",
+    loginCtaPending: "साइन इन हो रहा है…",
+    loginHelpHint:
+      "एक नेटवर्क से बहुत असफल प्रयासों पर साइन-इन अस्थायी रूप से लॉक हो सकता है। समस्या जारी रहने पर अपनी MC से दर्ज ईमेल की पुष्टि कराएँ।",
     stackItems: [
-      "लॉगिन और सोसायटी रोल्स के लिए Clerk.",
-      "रियल रिकॉर्ड्स के लिए Neon Postgres और Drizzle.",
-      "अपलोडेड सोसायटी दस्तावेजों के लिए Vercel Blob.",
-      "मेंटेनेंस और पेड कंसल्टेशन के लिए बाद में पेमेंट्स.",
+      "प्रोडक्शन में रोटेटिंग सीक्रेट के साइन्ड सेशन कुकी।",
+      "Drizzle के साथ SQLite (फ़ाइल या Turso)।",
+      "Resend देय सूचनाएँ; एक्सपोर्ट रेट-लिमिटेड और ऑडिट-लॉग्ड।",
+      "रोल आधारित पहुँच: सदस्य अपने देय देखते हैं; कमिटी डायरेक्टरी और बिलिंग संभालती है।",
     ],
   },
-} satisfies Record<Locale, { eyebrow: string; title: string; subtitle: string; stackEyebrow: string; stackItems: string[] }>;
+} satisfies Record<
+  Locale,
+  {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    stackEyebrow: string;
+    loginPageTitle: string;
+    loginHeroTitle: string;
+    loginHeroSubtitle: string;
+    loginEmailLabel: string;
+    loginCta: string;
+    loginCtaPending: string;
+    loginHelpHint: string;
+    stackItems: string[];
+  }
+>;
 
-export const dashboardDemoCopy = {
+export const dashboardWorkspaceCopy = {
   en: {
-    demoRecords: "demo records",
-    actionItems: "action items",
+    registerRecords: "register rows",
+    actionItems: "open items",
     records: "records",
-    eyebrow: "Society dashboard demo",
-    sessionOnly: "Session-only demo",
+    eyebrow: "Society operations",
+    liveRegister: "Live society register",
     select: "Select",
+    emptyModuleHint:
+      "Nothing logged yet in this module. Add the first row above — it saves to the database for your society.",
+    tabOverview: "Overview",
+    tabOperations: "Operations",
+    tabActivity: "Activity",
+    tabSettings: "Settings",
+    tabExports: "Exports",
+    overviewEyebrow: "At a glance",
+    overviewMembers: "Members on roll",
+    overviewOpenDues: "Open dues notices",
+    overviewRegister: "Register rows",
+    overviewCurrency: "Reporting currency",
+    activityEyebrow: "Audit trail",
+    activityEmpty: "Changes from your team will show here with who acted and when.",
+    activityRestricted:
+      "Detailed activity and exports are limited to committee roles for accountability and data safety.",
+    settingsEyebrow: "Society preferences",
+    settingsHelp:
+      "Fiscal month, default due day, and currency labels for reports. Every save is audited.",
+    exportsEyebrow: "Exports",
+    exportsHelp:
+      "UTF-8 CSV downloads for backups and auditor hand-offs. Each download is logged.",
+    exportMembersLabel: "Member directory",
+    exportInvoicesLabel: "Dues & invoices",
+    exportPaymentsLabel: "Payment allocations & reconciliation",
+    exportAuditLabel: "Activity log (up to 5000 rows)",
+    download: "Download CSV",
+    deleteConfirm: "Delete this register row permanently?",
+    editRow: "Edit",
+    deleteRow: "Delete",
+    saveRow: "Save",
+    cancelEdit: "Cancel",
+    settingsFiscalMonth: "Fiscal year starts in month (1–12)",
+    settingsDueDay: "Default dues due day of month (1–28)",
+    settingsCurrency: "Reporting currency (ISO, e.g. INR)",
+    settingsNotes: "Internal notes (optional)",
+    settingsSave: "Save preferences",
+    settingsCommitteeTitle: "Committee & society defaults",
+    settingsDuesReminderDays: "Email reminder lead time before due date (1–21 days)",
+    settingsOperationalEmailsTitle: "Operational emails (society-wide)",
+    settingsOperationalEmailsHint:
+      "Defaults for when automated email delivery is enabled. Members can still turn off their own notices under personal preferences.",
+    settingsEmailNewNotice: "Email all members when a new notice is added to the register",
+    settingsEmailInvoice: "Default to emailing members about new invoices / demands",
+    settingsEmailComplaint: "Email managing-committee recipients when a new complaint is logged",
+    settingsPersonalNotificationsTitle: "Your notification preferences",
+    settingsPersonalNotificationsHelp:
+      "Choose what you want in your inbox for this society. Delivery depends on society configuration and email being on file.",
+    notifPrefMaintenance: "Maintenance and dues reminders",
+    notifPrefNotices: "Society notices and circular-style updates",
+    notifPrefInvoices: "Invoices, receipts, and payment acknowledgements",
+    notifPrefComplaints: "Updates on complaints you raised or that affect your flat",
+    notifPrefVault: "When new documents are published to the vault (rare; off by default)",
+    settingsNotifPrefsSave: "Save my notification preferences",
+    notifPrefsSaved: "Notification preferences saved",
+    settingsRoleMatrixTitle: "Why roles differ here",
+    settingsRoleMatrixBody:
+      "Residents expect timely notices, transparent dues status, and optional reminders without noise. Office bearers need clear splits: directory and logins with the secretary, invoices and payments with the treasurer, and governance visibility for the chairperson—always with an audit trail. We follow patterns from leading society apps users like granular notifications and document self-service, while avoiding dark patterns such as burying opt-outs or mixing unrelated marketing.",
+    recordSaved: "Saved to the society register",
+    tabVault: "Vault",
+    vaultTitle: "Document vault",
+    vaultSubtitle: "By-laws, minutes, NOCs, and AGM packs — committee uploads; all residents can download.",
+    vaultDocTitle: "Document title",
+    vaultDocCategory: "Category (e.g. minutes, legal, finance)",
+    vaultChooseFile: "File",
+    vaultUploadBtn: "Upload to vault",
+    vaultEmpty: "No documents uploaded yet.",
+    vaultDelete: "Delete",
+    vaultDownload: "Download",
+    vaultPreview: "Preview",
+    vaultPreviewClose: "Close preview",
+    vaultPreviewUnsupported:
+      "Preview is available for PDF and image files. Use download for other types.",
+    accessLevelLabel: "Your access",
+    accessDescPlatformOperator: "Platform operator (read-only in this society)",
+    accessDescAuditor: "Auditor (read-only)",
+    accessDescTreasurerReadonly: "Treasurer (read-only)",
+    accessDescManagingCommittee: "Managing committee",
+    accessDescSecretary:
+      "Honorary secretary — membership register & logins, society settings, billing, payments, correspondence, vault, and full operational modules.",
+    accessDescChairperson:
+      "Chairperson — governance & oversight: notices, meetings, audit tracking, documents, vendors, complaints; society settings; read all dues; no billing mutations, payment recording, or directory changes.",
+    accessDescTreasurerFinance:
+      "Treasurer — maintenance demands, invoices, payment recording, finance & audit exports, audit checklist rows; no directory changes or society-wide settings.",
+    accessDescCommitteeMember:
+      "Committee member — operational liaison: notices, complaints, vendors, meetings, document tracker; read dues & vault; no billing mutations, payments, CSV exports, or activity log.",
+    accessDescMember: "Member / owner",
+    accessDescTenant: "Tenant / renter",
+    accessDescDefault: "Workspace access",
+    membersDirectoryReadOnlyNote:
+      "Only the honorary secretary can add, remove, or change login accounts in this membership directory. Other managing committee roles can review the list below.",
+    settingsTabLocked:
+      "Only the secretary or chairperson can change these preferences. Contact them if something needs updating.",
+    exportsTabLocked:
+      "CSV exports are reserved for managing committee, finance, and audit roles. Your login can still use Operations and the document vault as permitted.",
+    navAriaLabel: "Society workspace navigation",
+    navMobileOpen: "Open menu",
+    navMobileClose: "Close menu",
+    workspaceHeaderEyebrow: "Workspace",
+    shortcutQuickLinks: "Quick links",
+    shortcutBillingTitle: "Dues & billing",
+    shortcutBillingDesc: "Invoices, collected amounts, demo gateway checkout, and treasurer tools.",
+    shortcutRegistersTitle: "Operational registers",
+    shortcutRegistersDesc: "Notices, complaints, vendors, meetings, and the live modules your role can edit.",
+    shortcutNoticesTitle: "Recent notices",
+    shortcutNoNotices: "No notices in the register yet.",
+    shortcutVaultTitle: "Document vault",
+    shortcutVaultDesc: "Committee uploads with scan status; PDF/image preview for residents.",
+    shortcutDirectoryTitle: "Member directory",
+    shortcutDirectoryDesc: "Flat labels, roles, and directory actions permitted for your login.",
+    shortcutActivityTitle: "Activity log",
+    shortcutExportsTitle: "Exports & CSV",
+    shortcutExportsDesc: "Auditor-friendly downloads when your role allows.",
+    paymentHistoryHeading: "Payment allocations",
+    paymentHistoryEmpty: "No payment rows recorded for this notice yet.",
+    paymentHistoryPaid: "Paid",
+    paymentHistoryRecordedBy: "Recorded by",
+    registerFilterStatus: "Filter by status",
+    registerFilterAll: "All statuses",
+    registerSearchLabel: "Search register",
+    registerSearchPlaceholder: "Title or details…",
   },
   mr: {
-    demoRecords: "डेमो रेकॉर्ड",
-    actionItems: "कृती आयटम",
-    records: "रेकॉर्ड",
-    eyebrow: "सोसायटी डॅशबोर्ड डेमो",
-    sessionOnly: "फक्त सेशन डेमो",
+    registerRecords: "नोंदी",
+    actionItems: "प्रलंबित",
+    records: "नोंदी",
+    eyebrow: "सोसायटी ऑपरेशन्स",
+    liveRegister: "लाइव्ह नोंदवही",
     select: "निवडा",
+    emptyModuleHint:
+      "या मॉड्यूलमध्ये अद्याप काही नाही. वरील फॉर्मने पहिली नोंद जोडा — ती डेटाबेसमध्ये जतन होते.",
+    tabOverview: "विहंगावलोकन",
+    tabOperations: "ऑपरेशन्स",
+    tabActivity: "क्रियाकलाप",
+    tabSettings: "सेटिंग्स",
+    tabExports: "निर्यात",
+    overviewEyebrow: "एक दृष्टिक्षेपात",
+    overviewMembers: "नोंदी असलेले सभासद",
+    overviewOpenDues: "प्रलंबित देय नोटिस",
+    overviewRegister: "नोंदी वही",
+    overviewCurrency: "अहवाल चलन",
+    activityEyebrow: "ऑडिट मार्ग",
+    activityEmpty: "कमिटीकडून केलेले बदल इथे दिसतील.",
+    activityRestricted: "तपशीलवार क्रियाकलाप केवळ कमिटीसाठी.",
+    settingsEyebrow: "सोसायटी प्राधान्ये",
+    settingsHelp: "प्रत्येक जतन ऑडिट केले जातೆ.",
+    exportsEyebrow: "निर्यात",
+    exportsHelp: "प्रत्येक डाउनलोड नोंदला जातो.",
+    exportMembersLabel: "सभासद नोंदी",
+    exportInvoicesLabel: "देयके व बिले",
+    exportPaymentsLabel: "देय वाटप व समन्वय",
+    exportAuditLabel: "क्रियाकलाप लॉग",
+    download: "CSV डाउनलोड",
+    deleteConfirm: "ही नोंद कायमस्वरूपी हटवायची?",
+    editRow: "संपादन",
+    deleteRow: "हटवा",
+    saveRow: "जतन",
+    cancelEdit: "रद्द",
+    settingsFiscalMonth: "आर्थिक वर्ष सुरू होण्याचा महिना (1–12)",
+    settingsDueDay: "पूर्वनिर्धारित देय दिवस (1–28)",
+    settingsCurrency: "चलन कोड (उदा. INR)",
+    settingsNotes: "अंतर्गत नोंदी (ऐच्छिक)",
+    settingsSave: "जतन करा",
+    settingsCommitteeTitle: "समिती व सोसायटी पूर्वनिर्धारित",
+    settingsDuesReminderDays: "देय तारखेपूर्वी ईमेल आठवण (1–21 दिवस)",
+    settingsOperationalEmailsTitle: "ऑपरेशनल ईमेल (सोसायटी पातळी)",
+    settingsOperationalEmailsHint:
+      "स्वयंचलित ईमेल सुरू असताना पूर्वनिर्धारित. सभासद त्यांच्या वैयक्तिक प्राधान्यांत नोटिस बंद करू शकतात.",
+    settingsEmailNewNotice: "नोंदवहीत नवीन नोटिस जोडल्यावर सर्व सभासदांना ईमेल",
+    settingsEmailInvoice: "नवीन इनव्हॉइस / मागणीवर सभासदांना ईमेल करणे पूर्वनिर्धारित",
+    settingsEmailComplaint: "नवीन तक्रार नोंदल्यावर व्यवस्थापिका समितीला ईमेल",
+    settingsPersonalNotificationsTitle: "तुमची सूचना प्राधान्ये",
+    settingsPersonalNotificationsHelp:
+      "या सोसायटीसाठी तुम्हाला काय ईमेल हवे ते निवडा. पाठवणी सोसायटी सेटअप व ईमेल उपलब्धतेवर अवलंबून.",
+    notifPrefMaintenance: "मेंटेनन्स व देय आठवणी",
+    notifPrefNotices: "सोसायटी नोटिस व परिपत्रके",
+    notifPrefInvoices: "चालाने, पावत्या व देय पावती",
+    notifPrefComplaints: "तुमच्या किंवा फ्लॅटसंबंधी तक्रारींचे अपडेट",
+    notifPrefVault: "वॉल्टमध्ये नवीन कागदपत्रे प्रकाशित झाल्यावर (डीफॉल्ट बंद)",
+    settingsNotifPrefsSave: "माझी सूचना प्राधान्ये जतन करा",
+    notifPrefsSaved: "सूचना प्राधान्ये जतन केली",
+    settingsRoleMatrixTitle: "भूमिका वेगवेगळ्या का आहेत",
+    settingsRoleMatrixBody:
+      "सभासदांना वेळेवर नोटिस, स्पष्ट देय स्थिती आणि गरजेशिवाय आठवणी हव्या असतात. पदाधिकार्‍यांना स्पष्ट विभागणी हवी: नोंदवही व लॉगिन सचिवाकडे, चालाने व देय खजिनदाराकडे, व अध्यक्षांना शासन दृश्यता—नेहमी ऑडिट मार्गासह. आम्ही अग्रगण्य अ‍ॅप्समधील धर्ती (तपशीलवार सूचना व स्वयंसेवी कागदपत्रे) अनुसरतो; ऑप्ट-आउट लपवणे किंवा विपणन मिसळणे टाळतो.",
+    recordSaved: "सोसायटी नोंदवहीत जतन केले",
+    tabVault: "वॉल्ट",
+    vaultTitle: "कागदपत्र वॉल्ट",
+    vaultSubtitle: "बायलॉज, मिनिट्स, NOC, AGM पॅक — कमिटी अपलोड; सर्वांना डाउनलोड.",
+    vaultDocTitle: "कागदपत्र शीर्षक",
+    vaultDocCategory: "वर्ग (उदा. मिनिट्स, कायदेशीर, वित्त)",
+    vaultChooseFile: "फाइल",
+    vaultUploadBtn: "वॉल्टमध्ये अपलोड",
+    vaultEmpty: "अद्याप कागदपत्र नाहीत.",
+    vaultDelete: "हटवा",
+    vaultDownload: "डाउनलोड",
+    vaultPreview: "पूर्वावलोकन",
+    vaultPreviewClose: "पूर्वावलोकन बंद करा",
+    vaultPreviewUnsupported:
+      "फक्त PDF आणि प्रतिमांसाठी पूर्वावलोकन. इतर प्रकारांसाठी डाउनलोड वापरा.",
+    accessLevelLabel: "तुमचा प्रवेश",
+    accessDescPlatformOperator: "प्लॅटफॉर्म ऑपरेटर (या सोसायटीत केवळ वाचन)",
+    accessDescAuditor: "ऑडिटर (फक्त वाचन)",
+    accessDescTreasurerReadonly: "खजिनदार (फक्त वाचन)",
+    accessDescManagingCommittee: "व्यवस्थापिका समिती",
+    accessDescSecretary:
+      "मानद सचिव — सभासद नोंदवही व लॉगिन, सोसायटी सेटिंग्स, बिलिंग, देय नोंद, पत्रव्यवहार, वॉल्ट आणि संपूर्ण ऑपरेशनल मॉड्यूल्स.",
+    accessDescChairperson:
+      "अध्यक्ष — शासन व देखरेख: नोटिस, सभा, ऑडिट ट्रॅकिंग, कागदपत्रे, विक्रेते, तक्रारी; सोसायटी सेटिंग्स; सर्व देय वाचन; बिलिंग नोंदी, देय नोंद किंवा नोंदवही बदल नाहीत.",
+    accessDescTreasurerFinance:
+      "खजिनदार — मेंटेनन्स मागण्या, इनव्हॉइस, देय नोंद, वित्त व ऑडिट निर्यात, ऑडिट चेकलिस्ट; नोंदवही बदल किंवा सोसायटी सेटिंग्स नाहीत.",
+    accessDescCommitteeMember:
+      "समिती सदस्य — ऑपरेशनल: नोटिस, तक्रारी, विक्रेते, सभा, दस्तऐवज ट्रॅकर; देय व वॉल्ट वाचन; बिलिंग बदल, देय नोंद, CSV निर्यात किंवा क्रियाकलाप लॉग नाही.",
+    accessDescMember: "सभासद / मालक",
+    accessDescTenant: "भाडेकरू (किरायेदार)",
+    accessDescDefault: "वर्कस्पेस प्रवेश",
+    membersDirectoryReadOnlyNote:
+      "या सदस्य नोंदवहीत लॉगिन जोडणे, काढणे किंवा बदलणे फक्त मानद सचिव करू शकतात. इतर समिती सदस्य खालील यादी पाहू शकतात.",
+    settingsTabLocked:
+      "ही प्राधान्ये फक्त सचिव किंवा अध्यक्ष बदलू शकतात. अपडेटसाठी त्यांच्याशी संपर्क साधा.",
+    exportsTabLocked:
+      "CSV निर्यात फक्त कमिटी, वित्त व ऑडिट भूमिकांसाठी आहे. तुमच्या लॉगिननुसार ऑपरेशन्स व वॉल्ट उपलब्ध आहेत.",
+    navAriaLabel: "सोसायटी वर्कस्पेस नेव्हिगेशन",
+    navMobileOpen: "मेनू उघडा",
+    navMobileClose: "मेनू बंद करा",
+    workspaceHeaderEyebrow: "वर्कस्पेस",
+    shortcutQuickLinks: "द्रुत दुवे",
+    shortcutBillingTitle: "देयके व बिलिंग",
+    shortcutBillingDesc: "चालाने, गोळा केलेली रक्कम, डेमो चेकआउट व खजिनदार साधने.",
+    shortcutRegistersTitle: "ऑपरेशनल नोंदव्या",
+    shortcutRegistersDesc: "नोटिस, तक्रारी, विक्रेते, सभा आणि तुमच्या भूमिकेनुसार संपादन.",
+    shortcutNoticesTitle: "अलीकडील नोटिस",
+    shortcutNoNotices: "अद्याप नोंदवहीत नोटिस नाहीत.",
+    shortcutVaultTitle: "कागदपत्र वॉल्ट",
+    shortcutVaultDesc: "कमिटी अपलोड व स्कॅन स्थिती; PDF/प्रतिमा पूर्वावलोकन.",
+    shortcutDirectoryTitle: "सभासद नोंदी",
+    shortcutDirectoryDesc: "फ्लॅट, भूमिका आणि तुमच्या लॉगिननुसार संपर्क.",
+    shortcutActivityTitle: "क्रियाकलाप लॉग",
+    shortcutExportsTitle: "निर्यात व CSV",
+    shortcutExportsDesc: "भूमिका अनुमती असेल तेव्हा ऑडिटसाठी डाउनलोड.",
+    paymentHistoryHeading: "देय वाटप",
+    paymentHistoryEmpty: "अद्याप या नोटिससाठी देय नोंद नाही.",
+    paymentHistoryPaid: "देय",
+    paymentHistoryRecordedBy: "नोंद करणारे",
+    registerFilterStatus: "स्थितीनुसार गाळा",
+    registerFilterAll: "सर्व स्थिती",
+    registerSearchLabel: "नोंदी शोधा",
+    registerSearchPlaceholder: "शीर्षक किंवा तपशील…",
   },
   hi: {
-    demoRecords: "डेमो रिकॉर्ड",
-    actionItems: "एक्शन आइटम",
+    registerRecords: "रजिस्टर पंक्तियाँ",
+    actionItems: "खुले आइटम",
     records: "रिकॉर्ड",
-    eyebrow: "सोसायटी डैशबोर्ड डेमो",
-    sessionOnly: "केवल सेशन डेमो",
+    eyebrow: "सोसाइटी संचालन",
+    liveRegister: "लाइव रजिस्टर",
     select: "चुनें",
+    emptyModuleHint:
+      "इस मॉड्यूल में अभी कुछ नहीं है। ऊपर फॉर्म से पहली एंट्री जोड़ें — यह आपकी सोसाइटी के डेटाबेस में सेव होगी।",
+    tabOverview: "ओवरव्यू",
+    tabOperations: "ऑपरेशन्स",
+    tabActivity: "गतिविधि",
+    tabSettings: "सेटिंग्स",
+    tabExports: "एक्सपोर्ट",
+    overviewEyebrow: "एक नज़र में",
+    overviewMembers: "सदस्य सूची",
+    overviewOpenDues: "खुले बकाया नोटिस",
+    overviewRegister: "रजिस्टर पंक्तियाँ",
+    overviewCurrency: "रिपोर्टिंग मुद्रा",
+    activityEyebrow: "ऑडिट ट्रेल",
+    activityEmpty: "कमिटी द्वारा किए गए बदलाव यहाँ दिखेंगे।",
+    activityRestricted: "विस्तार गतिविधि केवल कमिटी के लिए।",
+    settingsEyebrow: "सोसाइटी प्राथमिकताएँ",
+    settingsHelp: "हर सेव ऑडिट होता है।",
+    exportsEyebrow: "एक्सपोर्ट",
+    exportsHelp: "हर डाउनलोड लॉग होता है।",
+    exportMembersLabel: "सदस्य निर्देशिका",
+    exportInvoicesLabel: "देय व चालान",
+    exportPaymentsLabel: "भुगतान आवंटन व समन्वय",
+    exportAuditLabel: "गतिविधि लॉग",
+    download: "CSV डाउनलोड",
+    deleteConfirm: "यह पंक्ति स्थायी रूप से हटाएँ?",
+    editRow: "संपादन",
+    deleteRow: "हटाएँ",
+    saveRow: "सेव",
+    cancelEdit: "रद्द",
+    settingsFiscalMonth: "वित्तीय वर्ष प्रारंभ माह (1–12)",
+    settingsDueDay: "डिफ़ॉल्ट देय दिन (1–28)",
+    settingsCurrency: "मुद्रा कोड (जैसे INR)",
+    settingsNotes: "आंतरिक नोट्स (वैकल्पिक)",
+    settingsSave: "सेव करें",
+    settingsCommitteeTitle: "कमिटी और सोसाइटी डिफ़ॉल्ट",
+    settingsDuesReminderDays: "देय तिथि से पहले ईमेल रिमाइंडर (1–21 दिन)",
+    settingsOperationalEmailsTitle: "ऑपरेशनल ईमेल (सोसाइटी स्तर)",
+    settingsOperationalEmailsHint:
+      "जब ऑटोमेटेड ईमेल चालू हो तब डिफ़ॉल्ट। सदस्य व्यक्तिगत प्राथमिकताओं में नोटिस बंद कर सकते हैं।",
+    settingsEmailNewNotice: "रजिस्टर में नया नोटिस जोड़ने पर सभी सदस्यों को ईमेल",
+    settingsEmailInvoice: "नए चालान/मांग पर सदस्यों को ईमेल डिफ़ॉल्ट",
+    settingsEmailComplaint: "नई शिकायत दर्ज होने पर प्रबंध समिति को ईमेल",
+    settingsPersonalNotificationsTitle: "आपकी सूचना प्राथमिकताएँ",
+    settingsPersonalNotificationsHelp:
+      "इस सोसाइटी के लिए इनबॉक्स में क्या चाहिए चुनें। डिलीवरी सेटअप और दर्ज ईमेल पर निर्भर है।",
+    notifPrefMaintenance: "मेंटेनेंस और बकाया रिमाइंडर",
+    notifPrefNotices: "सोसाइटी नोटिस और सर्कुलर",
+    notifPrefInvoices: "चालान, रसीदें और भुगतान पावती",
+    notifPrefComplaints: "आपकी या फ्लैट से जुड़ी शिकायतों के अपडेट",
+    notifPrefVault: "वॉल्ट में नए दस्तावेज़ प्रकाशित होने पर (डिफ़ॉल्ट बंद)",
+    settingsNotifPrefsSave: "मेरी सूचना प्राथमिकताएँ सेव करें",
+    notifPrefsSaved: "सूचना प्राथमिकताएँ सेव हुईं",
+    settingsRoleMatrixTitle: "भूमिकाएँ अलग क्यों हैं",
+    settingsRoleMatrixBody:
+      "सदस्यों को समय पर नोटिस, स्पष्ट बकाया स्थिति और बिना शोर याद दिलाना पसंद है। पदाधिकारियों को स्पष्ट बंटवारा चाहिए: रजिस्टर व लॉगिन सचिव के पास, चालान व भुगतान कोषाध्यक्ष के पास, और अध्यक्ष के लिए शासन दृश्यता—हमेशा ऑडिट ट्रेल के साथ। हम अग्रणी ऐप्स के पैटर्न (ग्रैनुलर नोटिफिकेशन, दस्तावेज़ सेल्फ-सर्व) अपनाते हैं और ऑप्ट-आउट छिपाना या विपणन मिलाना जैसे अंधेरे पैटर्न से बचते हैं।",
+    recordSaved: "सोसाइटी रजिस्टर में सेव हो गया",
+    tabVault: "वॉल्ट",
+    vaultTitle: "दस्तावेज़ वॉल्ट",
+    vaultSubtitle: "बायलॉज, मिनट, NOC, AGM पैक — कमिटी अपलोड; सभी डाउनलोड कर सकते हैं।",
+    vaultDocTitle: "दस्तावेज़ शीर्षक",
+    vaultDocCategory: "श्रेणी (जैसे मिनट, कानूनी, वित्त)",
+    vaultChooseFile: "फ़ाइल",
+    vaultUploadBtn: "वॉल्ट में अपलोड",
+    vaultEmpty: "अभी कोई दस्तावेज़ नहीं।",
+    vaultDelete: "हटाएँ",
+    vaultDownload: "डाउनलोड",
+    vaultPreview: "पूर्वावलोकन",
+    vaultPreviewClose: "पूर्वावलोकन बंद करें",
+    vaultPreviewUnsupported:
+      "पूर्वावलोकन केवल PDF और छवि फ़ाइलों के लिए। अन्य प्रकारों के लिए डाउनलोड करें।",
+    accessLevelLabel: "आपकी पहुँच",
+    accessDescPlatformOperator: "प्लेटफ़ॉर्म ऑपरेटर (इस सोसाइटी में केवल पढ़ने)",
+    accessDescAuditor: "ऑडिटर (केवल पढ़ने)",
+    accessDescTreasurerReadonly: "कोषाध्यक्ष (केवल पढ़ने)",
+    accessDescManagingCommittee: "प्रबंध समिति",
+    accessDescSecretary:
+      "मानद सचिव — सदस्य रजिस्टर व लॉगिन, सोसाइटी सेटिंग्स, बिलिंग, भुगतान दर्ज, पत्राचार, वॉल्ट और पूर्ण परिचालन मॉड्यूल।",
+    accessDescChairperson:
+      "अध्यक्ष — शासन व निगरानी: नोटिस, बैठकें, ऑडिट ट्रैकिंग, दस्तावेज़, वेंडर, शिकायतें; सोसाइटी सेटिंग्स; सभी देय पढ़ना; बिल प्रविष्टि, भुगतान या रजिस्टर बदलाव नहीं।",
+    accessDescTreasurerFinance:
+      "कोषाध्यक्ष — मेंटेनेंस मांग, चालान, भुगतान दर्ज, वित्त व ऑडिट एक्सपोर्ट, ऑडिट चेकलिस्ट; रजिस्टर बदलाव या सोसाइटी सेटिंग्स नहीं।",
+    accessDescCommitteeMember:
+      "समिति सदस्य — परिचालन: नोटिस, शिकायतें, वेंडर, बैठकें, दस्तावेज़ ट्रैकर; देय व वॉल्ट पढ़ना; बिल बदलाव, भुगतान, CSV एक्सपोर्ट या गतिविधि लॉग नहीं।",
+    accessDescMember: "सदस्य / मालिक",
+    accessDescTenant: "किरायेदार / टेनेंट",
+    accessDescDefault: "वर्कस्पेस पहुँच",
+    membersDirectoryReadOnlyNote:
+      "इस सदस्य निर्देशिका में लॉगिन जोड़ना, हटाना या बदलना केवल मानद सचिव कर सकता है। अन्य समिति सदस्य नीचे सूची देख सकते हैं।",
+    settingsTabLocked:
+      "ये preferences केवल सचिव या अध्यक्ष बदल सकते हैं। अपडेट के लिए उनसे संपर्क करें।",
+    exportsTabLocked:
+      "CSV एक्सपोर्ट कमेटी, वित्त और ऑडिट भूमिकाओं के लिए हैं। आपका लॉगिन ऑपरेशन्स और डॉक्युमेंट वॉल्ट जैसा अनुमत हो वैसा उपयोग कर सकता है।",
+    navAriaLabel: "सोसाइटी वर्कस्पेस नेविगेशन",
+    navMobileOpen: "मेनू खोलें",
+    navMobileClose: "मेनू बंद करें",
+    workspaceHeaderEyebrow: "वर्कस्पेस",
+    shortcutQuickLinks: "त्वरित लिंक",
+    shortcutBillingTitle: "देय व बिलिंग",
+    shortcutBillingDesc: "चालान, संग्रह, डेमो चेकआउट व कोषाध्यक्ष उपकरण।",
+    shortcutRegistersTitle: "परिचालन रजिस्टर",
+    shortcutRegistersDesc: "नोटिस, शिकायतें, वेंडर, बैठकें — आपकी भूमिका अनुसार।",
+    shortcutNoticesTitle: "हाल की नोटिस",
+    shortcutNoNotices: "अभी कोई नोटिस नहीं।",
+    shortcutVaultTitle: "दस्तावेज़ वॉल्ट",
+    shortcutVaultDesc: "कमिटी अपलोड व स्कैन स्थिति; PDF/छवि पूर्वावलोकन।",
+    shortcutDirectoryTitle: "सदस्य निर्देशिका",
+    shortcutDirectoryDesc: "फ्लैट, भूमिकाएँ व आपकी अनुमति अनुसार संपर्क।",
+    shortcutActivityTitle: "गतिविधि लॉग",
+    shortcutExportsTitle: "एक्सपोर्ट व CSV",
+    shortcutExportsDesc: "भूमिका अनुमत हो तो ऑडिट डाउनलोड।",
+    paymentHistoryHeading: "भुगतान आवंटन",
+    paymentHistoryEmpty: "इस नोटिस के लिए अभी कोई भुगतान पंक्ति नहीं।",
+    paymentHistoryPaid: "भुगतान",
+    paymentHistoryRecordedBy: "दर्ज करने वाले",
+    registerFilterStatus: "स्थिति से फ़िल्टर",
+    registerFilterAll: "सभी स्थितियाँ",
+    registerSearchLabel: "रजिस्टर खोजें",
+    registerSearchPlaceholder: "शीर्षक या विवरण…",
   },
-} satisfies Record<Locale, Record<string, string>>;
+} satisfies Record<
+  Locale,
+  {
+    registerRecords: string;
+    actionItems: string;
+    records: string;
+    eyebrow: string;
+    liveRegister: string;
+    select: string;
+    emptyModuleHint: string;
+    tabOverview: string;
+    tabOperations: string;
+    tabActivity: string;
+    tabSettings: string;
+    tabExports: string;
+    tabVault: string;
+    vaultTitle: string;
+    vaultSubtitle: string;
+    vaultDocTitle: string;
+    vaultDocCategory: string;
+    vaultChooseFile: string;
+    vaultUploadBtn: string;
+    vaultEmpty: string;
+    vaultDelete: string;
+    vaultDownload: string;
+    vaultPreview: string;
+    vaultPreviewClose: string;
+    vaultPreviewUnsupported: string;
+    accessLevelLabel: string;
+    accessDescPlatformOperator: string;
+    accessDescAuditor: string;
+    accessDescTreasurerReadonly: string;
+    accessDescManagingCommittee: string;
+    accessDescSecretary: string;
+    accessDescChairperson: string;
+    accessDescTreasurerFinance: string;
+    accessDescCommitteeMember: string;
+    accessDescMember: string;
+    accessDescTenant: string;
+    accessDescDefault: string;
+    membersDirectoryReadOnlyNote: string;
+    settingsTabLocked: string;
+    exportsTabLocked: string;
+    overviewEyebrow: string;
+    overviewMembers: string;
+    overviewOpenDues: string;
+    overviewRegister: string;
+    overviewCurrency: string;
+    activityEyebrow: string;
+    activityEmpty: string;
+    activityRestricted: string;
+    settingsEyebrow: string;
+    settingsHelp: string;
+    exportsEyebrow: string;
+    exportsHelp: string;
+    exportMembersLabel: string;
+    exportInvoicesLabel: string;
+    exportPaymentsLabel: string;
+    exportAuditLabel: string;
+    download: string;
+    deleteConfirm: string;
+    editRow: string;
+    deleteRow: string;
+    saveRow: string;
+    cancelEdit: string;
+    settingsFiscalMonth: string;
+    settingsDueDay: string;
+    settingsCurrency: string;
+    settingsNotes: string;
+    settingsSave: string;
+    settingsCommitteeTitle: string;
+    settingsDuesReminderDays: string;
+    settingsOperationalEmailsTitle: string;
+    settingsOperationalEmailsHint: string;
+    settingsEmailNewNotice: string;
+    settingsEmailInvoice: string;
+    settingsEmailComplaint: string;
+    settingsPersonalNotificationsTitle: string;
+    settingsPersonalNotificationsHelp: string;
+    notifPrefMaintenance: string;
+    notifPrefNotices: string;
+    notifPrefInvoices: string;
+    notifPrefComplaints: string;
+    notifPrefVault: string;
+    settingsNotifPrefsSave: string;
+    notifPrefsSaved: string;
+    settingsRoleMatrixTitle: string;
+    settingsRoleMatrixBody: string;
+    recordSaved: string;
+    navAriaLabel: string;
+    navMobileOpen: string;
+    navMobileClose: string;
+    workspaceHeaderEyebrow: string;
+    shortcutQuickLinks: string;
+    shortcutBillingTitle: string;
+    shortcutBillingDesc: string;
+    shortcutRegistersTitle: string;
+    shortcutRegistersDesc: string;
+    shortcutNoticesTitle: string;
+    shortcutNoNotices: string;
+    shortcutVaultTitle: string;
+    shortcutVaultDesc: string;
+    shortcutDirectoryTitle: string;
+    shortcutDirectoryDesc: string;
+    shortcutActivityTitle: string;
+    shortcutExportsTitle: string;
+    shortcutExportsDesc: string;
+    paymentHistoryHeading: string;
+    paymentHistoryEmpty: string;
+    paymentHistoryPaid: string;
+    paymentHistoryRecordedBy: string;
+    registerFilterStatus: string;
+    registerFilterAll: string;
+    registerSearchLabel: string;
+    registerSearchPlaceholder: string;
+  }
+>;
+
+const MANAGING_COMMITTEE_ROLE_IDS = new Set([
+  "secretary",
+  "committee",
+  "chairperson",
+  "treasurer",
+]);
+
+/** Localized line shown on the dashboard header card for the signed-in `members.role`. */
+export function dashboardAccessDescription(locale: Locale, role: string): string {
+  const c = dashboardWorkspaceCopy[locale];
+  if (role === "platform_admin") return c.accessDescPlatformOperator;
+  if (role === "auditor") return c.accessDescAuditor;
+  if (role === "treasurer_readonly") return c.accessDescTreasurerReadonly;
+  if (role === "tenant") return c.accessDescTenant;
+  if (role === "member") return c.accessDescMember;
+  if (role === "secretary") return c.accessDescSecretary;
+  if (role === "chairperson") return c.accessDescChairperson;
+  if (role === "treasurer") return c.accessDescTreasurerFinance;
+  if (role === "committee") return c.accessDescCommitteeMember;
+  if (MANAGING_COMMITTEE_ROLE_IDS.has(role)) return c.accessDescManagingCommittee;
+  return c.accessDescDefault;
+}
 
 export const dashboardModuleCopy: Record<
   Locale,

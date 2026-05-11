@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module content/faqs
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type { Locale } from "@/lib/i18n";
 
 export type Faq = {
@@ -105,6 +111,45 @@ export const faqs: Faq[] = [
       en: "An overdue managing committee loses its authority to make binding decisions. The Registrar of Co-operative Societies can appoint an authorised officer (administrator) to manage the society, and members can file a complaint to enforce elections.",
       mr: "मुदत संपलेल्या व्यवस्थापन समितीला बंधनकारक निर्णय घेण्याचा अधिकार नसतो. सहकारी संस्थांचे निबंधक सोसायटी व्यवस्थापनासाठी अधिकृत अधिकारी (प्रशासक) नियुक्त करू शकतात, आणि सभासद निवडणुकीसाठी तक्रार दाखल करू शकतात.",
       hi: "अवधि समाप्त प्रबंध समिति के पास बाध्यकारी निर्णय लेने का अधिकार नहीं रहता. सहकारी समितियों के रजिस्ट्रार सोसायटी प्रबंधन के लिए एक अधिकृत अधिकारी (प्रशासक) नियुक्त कर सकते हैं, और सदस्य चुनाव के लिए शिकायत दर्ज कर सकते हैं.",
+    },
+  },
+  {
+    topicSlug: "builder-handover-rera",
+    question: {
+      en: "Should we sign a builder handover before an independent technical audit?",
+      mr: "स्वतंत्र तांत्रिक ऑडिटपूर्वी बिल्डर हस्तांतर करावे का?",
+      hi: "स्वतंत्र तकनीकी ऑडिट से पहले बिल्डर हैंडओवर पर हस्ताक्षर करना चाहिए?",
+    },
+    answer: {
+      en: "Most committees wait for an engineer or architect review of structure, services, and inventory before full and final closure, so issues stay mapped to promoter defect-liability discussions with your lawyer.",
+      mr: "बहुतेक समित्या स्ट्रक्चर, सेवा व यादीच्या अहवालानंतर अंतिम समाप्ती करतात जेणेकरून दोष जबाबदारीबाबत वकिलांच्या चर्चेत मुद्दे स्पष्ट राहतील.",
+      hi: "ज्यादातर समितियां संरचना, सेवाओं और सूची की समीक्षा के बाद अंतिम रूप से बंद करती हैं ताकि दोष देयता पर वकील के साथ बिंदु साफ रहें।",
+    },
+  },
+  {
+    topicSlug: "chs-formation-maharashtra",
+    question: {
+      en: "What is the role of the chief promoter in CHS registration?",
+      mr: "CHS नोंदणीत मुख्य प्रमोटरची भूमिका काय?",
+      hi: "CHS पंजीकरण में मुख्य प्रमोटर की भूमिका क्या है?",
+    },
+    answer: {
+      en: "The chief promoter leads name reservation, opens the proposed society bank account, assembles Form A and attachments, and corresponds with the Registrar until the certificate is issued.",
+      mr: "मुख्य प्रमोटर नाव आरक्षण, प्रस्तावित बँक खाते, फॉर्म A व जोडपत्रे घेऊन निबंधकाशी पत्रव्यवहार करतो.",
+      hi: "मुख्य प्रमोटर नाम आरक्षण, प्रस्तावित बैंक खाता, फॉर्म A और संलग्नक जोड़कर सर्टिफिकेट जारी होने तक रजिस्ट्रार से संपर्क रखता है।",
+    },
+  },
+  {
+    topicSlug: "statutory-registers-chs",
+    question: {
+      en: "Can the secretary update Form I without a managing committee resolution?",
+      mr: "व्यवस्थापन समिती ठरावाशिवाय सचिव फॉर्म I अद्यतन करू शकतो का?",
+      hi: "क्या सचिव मैनेजिंग कमेटी प्रस्ताव के बिना फॉर्म I अपडेट कर सकता है?",
+    },
+    answer: {
+      en: "Registrations and transfers should follow documentary proof plus an MC resolution with number and date referenced in the register and share certificate endorsement — avoid informal notebook edits.",
+      mr: "नोंदी व हस्तांतरांसाठी पुरावा व ठराव क्रमांक/तारीख नोंदी व शेअर पाठ टिपणीत नमूद करा — अनौपचारिक नोंदी टाळा.",
+      hi: "प्रमाण और कमेटी प्रस्ताव की संख्या/तारीख रजिस्टर और शेयर प्रमाणपत्र पर दर्ज करें — अनौपचारिक नोट्स से बचें।",
     },
   },
 ];

@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module app/[locale]/platform/page
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -12,10 +18,10 @@ import {
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { CTASection } from "@/components/CTASection";
+import { EducateExpertCallout } from "@/components/EducateExpertCallout";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { dictionary } from "@/content/site";
 import { getLocale, locales } from "@/lib/i18n";
 
 type PlatformPageProps = {
@@ -41,7 +47,6 @@ export async function generateMetadata({ params }: PlatformPageProps): Promise<M
 export default async function PlatformPage({ params }: PlatformPageProps) {
   const { locale: localeParam } = await params;
   const locale = getLocale(localeParam);
-  const copy = dictionary[locale];
   const pageCopy = platformPageCopy[locale];
   const moduleCopy = dashboardModuleCopy[locale];
 
@@ -186,7 +191,17 @@ export default async function PlatformPage({ params }: PlatformPageProps) {
           </Card>
         </div>
       </section>
-      <CTASection locale={locale} />
+      <section className="mx-auto max-w-3xl px-6 py-12 lg:px-8">
+        <EducateExpertCallout
+          locale={locale}
+          compact
+          utm={{ utm_source: "housing_doctor_site", utm_medium: "platform" }}
+        />
+      </section>
+      <CTASection
+        locale={locale}
+        utm={{ utm_source: "housing_doctor_site", utm_medium: "platform_footer" }}
+      />
     </>
   );
 }

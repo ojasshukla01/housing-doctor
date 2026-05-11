@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module content/site
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type { Locale } from "@/lib/i18n";
 import type { SectionGuideItem } from "./faqs";
 export * from "./dictionary";
@@ -34,14 +40,14 @@ export const sectionGuide = {
         hi: "विषय समझें",
       },
       summary: {
-        en: "Use this when you want simple guidance on conveyance, redevelopment, audit, recovery, nomination, structural audit, and other society matters.",
-        mr: "कन्व्हेअन्स, पुनर्विकास, ऑडिट, वसुली, नामनिर्देशन, स्ट्रक्चरल ऑडिट आणि इतर सोसायटी विषयांवर सोपे मार्गदर्शन हवे असल्यास.",
-        hi: "कन्वेयंस, रिडेवलपमेंट, ऑडिट, रिकवरी, नॉमिनेशन, स्ट्रक्चरल ऑडिट और अन्य सोसायटी विषयों पर सरल जानकारी के लिए.",
+        en: "Use this when you want simple guidance on conveyance, builder handover, society formation, statutory registers, redevelopment, audit, recovery, nomination, structural audit, and other society matters. Guides explain the journey at a high level; experts handle filings and follow-through.",
+        mr: "कन्व्हेअन्स, बिल्डर हस्तांतर, सोसायटी नोंदणी, कायदेशीर नोंदी, पुनर्विकास, ऑडिट, वसुली, नामनिर्देशन, स्ट्रक्चरल ऑडिट आणि इतर सोसायटी विषयांवर सोपे मार्गदर्शन हवे असल्यास. मार्गदर्शक प्रक्रिया सांगतात; दाखल व पुढची अंमलबजावणी तज्ञ करतात.",
+        hi: "कन्वेयंस, बिल्डर हैंडओवर, सोसायटी गठन, वैधानिक रजिस्टर, रिडेवलपमेंट, ऑडिट, रिकवरी, नॉमिनेशन, स्ट्रक्चरल ऑडिट और अन्य सोसायटी विषयों पर सरल जानकारी के लिए. गाइड यात्रा समझाते हैं; दाखिल और आगे का काम विशेषज्ञ करते हैं.",
       },
       bestFor: {
-        en: "Best for owners, members, secretaries, and committee teams who want to understand the basics first.",
-        mr: "मूलभूत माहिती आधी समजून घ्यायची असलेल्या मालक, सभासद, सचिव आणि समितीसाठी.",
-        hi: "मूल बातें पहले समझना चाहने वाले मालिक, सदस्य, सचिव और कमेटी के लिए.",
+        en: "Best for owners, members, secretaries, and committee teams who want to understand basics first, then connect with a professional when work must get done.",
+        mr: "मूलभूत माहिती आधी समजून घ्यायची आणि नंतर कामासाठी तज्ञाशी जोडायचे असलेल्या मालक, सभासद, सचिव आणि समितीसाठी.",
+        hi: "मूल बातें पहले समझना और फिर काम के लिए पेशेवर से जुड़ना चाहने वाले मालिक, सदस्य, सचिव और कमेटी के लिए.",
       },
     },
     {

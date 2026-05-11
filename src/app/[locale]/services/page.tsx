@@ -1,11 +1,17 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module app/[locale]/services/page
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CTASection } from "@/components/CTASection";
+import { EducateExpertCallout } from "@/components/EducateExpertCallout";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { LinkButton } from "@/components/ui/Button";
 import { PageHero } from "@/components/ui/PageHero";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { services, servicesPageCopy } from "@/content/platform";
 import { dictionary } from "@/content/site";
 import { getLocale, locales } from "@/lib/i18n";
@@ -78,7 +84,17 @@ export default async function ServicesPage({ params }: ServicesPageProps) {
         </div>
       }
     />
-    <CTASection locale={locale} />
+    <section className="mx-auto max-w-3xl px-6 py-12 lg:px-8">
+      <EducateExpertCallout
+        locale={locale}
+        compact
+        utm={{ utm_source: "housing_doctor_site", utm_medium: "services_index" }}
+      />
+    </section>
+    <CTASection
+      locale={locale}
+      utm={{ utm_source: "housing_doctor_site", utm_medium: "services_footer" }}
+    />
     </>
   );
 }

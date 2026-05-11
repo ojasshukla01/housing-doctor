@@ -1,9 +1,18 @@
-import { drizzle } from "drizzle-orm/postgres-js";
-import postgres from "postgres";
+/**
+ * @fileoverview Drizzle database client (LibSQL); connects using env-resolved URL.
+ * @module db/index
+ * Housing Doctor — proprietary application source
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
+import "@/lib/prefer-ipv4-first";
+
+import { createClient } from "@libsql/client";
+import { drizzle } from "drizzle-orm/libsql";
 import * as schema from "./schema";
+import { resolveLibsqlUrl } from "@/lib/sqlite-env";
 
-const connectionString = process.env.DATABASE_URL!;
+const { url, authToken } = resolveLibsqlUrl();
 
-// Disable prefetch as it is not supported for "Transaction" pool mode
-export const client = postgres(connectionString, { prepare: false });
+const client = createClient({ url, authToken });
 export const db = drizzle(client, { schema });

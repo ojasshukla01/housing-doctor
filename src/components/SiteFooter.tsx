@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module components/SiteFooter
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import { dictionary, serviceAreas } from "@/content/site";
 import { Badge } from "@/components/ui/Badge";
 import { BrandMark } from "@/components/ui/BrandMark";

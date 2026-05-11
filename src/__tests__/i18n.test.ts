@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module __tests__/i18n.test
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import { describe, expect, it } from "vitest";
 import { getLocale, isLocale, localeLabels, locales } from "@/lib/i18n";
 

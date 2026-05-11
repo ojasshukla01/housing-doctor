@@ -6,97 +6,123 @@
 
 Housing Doctor is a professional platform designed for Mumbai, suburbs, and Maharashtra cooperative housing societies. It provides simplified guidance on complex matters such as Deemed Conveyance, Redevelopment, Statutory Audits, Elections, and Member Recovery.
 
----
-
-## 🌟 Key Features
-
-- **Multilingual Support**: Available in English, Marathi, and Hindi to ensure accessibility for all society members.
-- **Expert Routing**: Automated intake for society issues, routing users to qualified Lawyers, Auditors, Engineers, and Architects.
-- **Resource Center**: Practical explainers on cooperative laws, useful document checklists, and first-step guides.
-- **Operational Dashboard**: A high-fidelity demo of daily society management, including billing, complaints, and meeting management.
-- **Searchable Knowledge Base**: Global search across all guides and FAQs for instant society assistance.
+**License:** Proprietary — see [`LICENSE`](./LICENSE). **Security / governance:** see [`docs/`](./docs/README.md).
 
 ---
 
-## 🛠️ Technology Stack
+## Key features
 
-- **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
-- **Language**: [TypeScript](https://www.typescript.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Database**: [Supabase](https://supabase.com/) (PostgreSQL)
-- **ORM**: [Drizzle ORM](https://orm.drizzle.team/)
-- **UI Components**: Radix UI & Custom Design System
-- **Testing**: [Vitest](https://vitest.dev/) & [Playwright](https://playwright.dev/)
+- **Multilingual support:** English, Marathi, and Hindi (`src/lib/i18n.ts`).
+- **Expert routing:** Intake for society issues; routing toward qualified professionals (Expert Help flows).
+- **Resource center:** Explainers, checklists, and first-step guides (`src/content/`).
+- **Operational dashboard:** Society workspace demo — billing, complaints, notices, vault (role-gated), settings (`/[locale]/dashboard`).
+- **Searchable knowledge base:** Guides and FAQs.
 
 ---
 
-## 📂 Project Structure
+## Technology stack
+
+| Layer | Choice |
+|-------|--------|
+| Framework | [Next.js 16 (App Router)](https://nextjs.org/) |
+| Language | [TypeScript](https://www.typescript.org/) |
+| Styling | [Tailwind CSS](https://tailwindcss.com/) |
+| Database | PostgreSQL / LibSQL-compatible (see [`docs/DATABASE.md`](./docs/DATABASE.md)) |
+| ORM | [Drizzle ORM](https://orm.drizzle.team/) |
+| UI | Radix primitives and custom components (`src/components/ui/`) |
+| Tests | [Vitest [`npm test`](./package.json)] ; [Playwright [`npm run test:e2e`](./package.json)] |
+
+---
+
+## Repository layout
 
 ```text
-├── public/              # Static assets (Logos, Icons, Favicons)
+├── docs/                 # Security, governance, compliance, conventions (start here for audits)
+├── e2e/                  # Playwright specifications
+├── public/               # Static assets
+├── scripts/              # DB and maintenance scripts (Node / tsx)
 ├── src/
-│   ├── app/             # Next.js App Router (i18n segments)
-│   ├── components/      # UI Components & Feature-specific blocks
-│   │   ├── ui/          # Core design system (Buttons, Cards, Badges)
-│   │   └── dashboard/   # Dashboard-specific demo components
-│   ├── content/         # Site copy, guides, and multilingual dictionaries
-│   ├── db/              # Database schema and connection logic
-│   ├── lib/             # Shared utilities (i18n, formatting, validation)
-│   └── tests/           # Unit and E2E test suites
-├── supabase/            # Database migrations and seed data
-└── tests/               # Playwright end-to-end tests
+│   ├── app/              # Next.js routes, layouts, server actions entrypoints
+│   ├── components/       # UI — dashboard/, ui/, feature components
+│   ├── content/          # Copy, dictionaries, platform strings
+│   ├── db/               # Drizzle client and schema
+│   ├── lib/              # Shared utilities (logger, authz, i18n, validation)
+│   └── __tests__/        # Vitest tests
+├── supabase/migrations/  # Versioned SQL migrations
+└── LICENSE               # Proprietary — all rights reserved
 ```
+
+Generated artifacts (do **not** commit): `.next/`, `node_modules/`, `test-results/`, `playwright-report/`. See [`.gitignore`](./.gitignore).
 
 ---
 
-## 🚀 Getting Started
+## Getting started
 
 ### Prerequisites
 
-- Node.js (v18+)
-- npm or pnpm
+- **Node.js 20+** (CI uses 20; see [`.github/workflows/ci.yml`](./.github/workflows/ci.yml))
+- **npm**
 
-### Installation
+### Install and run
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/housing-doctor.git
-   cd housing-doctor
-   ```
+```bash
+git clone <repository-url>
+cd housing-doctor
+npm install
+cp .env.local.example .env.local   # then fill values; never commit .env.local
+npm run dev
+```
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+Open [http://localhost:3000](http://localhost:3000).
 
-3. Configure environment variables:
-   Create a `.env.local` file based on `.env.local.example`:
-   ```bash
-   cp .env.local.example .env.local
-   ```
+### Quality gates (match CI)
 
-4. Run the development server:
-   ```bash
-   npm run dev
-   ```
+```bash
+npm run lint
+npm test
+npm run build
+npm run test:e2e
+```
 
-Open [http://localhost:3000](http://localhost:3000) to see the platform.
+Contributors: [`docs/CONTRIBUTING.md`](./docs/CONTRIBUTING.md).
+
+**Naming, file headers, comments:** Not every historical file is retrofitted. See the **Adoption status** table in [`docs/CODE_CONVENTIONS.md`](./docs/CODE_CONVENTIONS.md).
 
 ---
 
-## 📄 Environment Variables
+## Environment variables
 
 | Variable | Description |
-| :--- | :--- |
-| `DATABASE_URL` | Supabase connection string |
-| `RESEND_API_KEY` | API key for automated email notifications |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Target number for expert help routing |
+|----------|-------------|
+| `DATABASE_URL` | Database URL for Drizzle / LibSQL client (see `.env.local.example`) |
+| `UPSTASH_REDIS_REST_URL` | Optional; Upstash Redis REST URL for global rate limits |
+| `UPSTASH_REDIS_REST_TOKEN` | Optional; pairs with URL |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Optional; Cloudflare Turnstile site key (browser) |
+| `TURNSTILE_SECRET_KEY` | Optional; server verification for Turnstile |
+| `LEADS_WEBHOOK_URL` | Optional; JSON POST endpoint after saved lead |
+| `LEADS_WEBHOOK_SECRET` | Optional; `Authorization: Bearer …` for webhook |
+| `RESEND_API_KEY` | Resend API key for transactional email |
+| `RESEND_FROM_EMAIL` | Verified sender |
+| `RESEND_TO_EMAIL` | Inbox for notifications |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp CTAs (digits, country code, no `+`) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Optional; reserved for Supabase client features |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Optional |
+
+**Do not** log secrets or raw PII. Use [`src/lib/logger.ts`](./src/lib/logger.ts) per [`docs/CODE_CONVENTIONS.md`](./docs/CODE_CONVENTIONS.md).
 
 ---
 
-## ⚖️ Disclaimer
+## Transparency (security, legal, governance)
 
-Housing Doctor provides general information only. It is not a substitute for professional legal, financial, or architectural advice. All society decisions should be reviewed by qualified professionals before execution.
+- **Security policy:** [`docs/SECURITY.md`](./docs/SECURITY.md) (reporting, secrets, data handling).
+- **Governance / change discipline:** [`docs/GOVERNANCE.md`](./docs/GOVERNANCE.md).
+- **Compliance and legal orientation:** [`docs/COMPLIANCE_AND_LEGAL.md`](./docs/COMPLIANCE_AND_LEGAL.md) — **not a substitute for counsel** for your deployment context.
+
+---
+
+## Disclaimer
+
+Housing Doctor provides **general information only**. It is **not** a substitute for professional legal, financial, engineering, or architectural advice. Society decisions and statutory filings must be reviewed by **qualified professionals** and **competent authorities** before execution.
 
 ---
 

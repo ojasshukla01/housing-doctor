@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module components/SourceReferencePanel
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import {
   getLegalSource,
   getSourceReferenceHref,
@@ -88,17 +94,17 @@ export function SourceReferencePanel({
   content,
 }: SourceReferencePanelProps) {
   const labels = copy[locale];
-  const statusVariant =
+  const statusBadgeVariant =
     content.verificationStatus === "expert_review_required" ||
     content.verificationStatus === "society_specific"
-      ? "amber"
+      ? "secondary"
       : "success";
 
   return (
     <Card as="section" className="mt-8 border-slate-200">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <Badge variant="outline">
+          <Badge variant={statusBadgeVariant}>
             {labels.status[content.verificationStatus]}
           </Badge>
           <h2 className="mt-4 text-3xl font-black text-slate-950">

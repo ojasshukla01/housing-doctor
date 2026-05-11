@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module app/sitemap
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type { MetadataRoute } from "next";
 import { topics } from "@/content/site";
 import { services } from "@/content/platform";

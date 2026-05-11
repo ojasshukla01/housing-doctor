@@ -1,13 +1,19 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module app/[locale]/faqs/page
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CTASection } from "@/components/CTASection";
+import { EducateExpertCallout } from "@/components/EducateExpertCallout";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { PageHero } from "@/components/ui/PageHero";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 import { dictionary, faqs, topics } from "@/content/site";
 import { getLocale, locales } from "@/lib/i18n";
-import { buildFaqPageSchema } from "@/lib/jsonLd";
+import { buildFaqPageSchema } from "@/lib/json-ld";
 
 type FaqsPageProps = {
   params: Promise<{
@@ -47,16 +53,24 @@ export default async function FaqsPage({ params }: FaqsPageProps) {
         title={copy.faqs.title}
         subtitle={copy.faqs.subtitle}
       />
+      <section className="mx-auto max-w-3xl px-6 pt-8 lg:px-8">
+        <EducateExpertCallout
+          locale={locale}
+          compact
+          utm={{ utm_source: "housing_doctor_site", utm_medium: "faqs" }}
+        />
+      </section>
       <section className="mx-auto max-w-5xl px-6 py-16 lg:px-8">
         <div className="grid gap-6">
-          {faqs.map((faq) => {
+          {faqs.map((faq, index) => {
             const topic = topics.find((item) => item.slug === faq.topicSlug);
 
             return (
               <Card
                 as="article"
-                key={faq.question.en}
-                className="border-slate-100"
+                id={`faq-${index}`}
+                key={`${faq.topicSlug}-${index}`}
+                className="border-slate-100 scroll-mt-24"
               >
                 {topic ? (
                   <Link
@@ -76,7 +90,10 @@ export default async function FaqsPage({ params }: FaqsPageProps) {
           })}
         </div>
       </section>
-      <CTASection locale={locale} />
+      <CTASection
+        locale={locale}
+        utm={{ utm_source: "housing_doctor_site", utm_medium: "faqs_footer" }}
+      />
     </>
   );
 }

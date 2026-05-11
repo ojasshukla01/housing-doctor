@@ -9,7 +9,7 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
-    exclude: ["tests/e2e/**", "node_modules/**", ".next/**"],
+    exclude: ["e2e/**", "tests/e2e/**", "node_modules/**", ".next/**"],
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
   },

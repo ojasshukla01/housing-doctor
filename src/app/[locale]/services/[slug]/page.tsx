@@ -1,4 +1,9 @@
-import Link from "next/link";
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module app/[locale]/services/[slug]/page
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -7,8 +12,13 @@ import { LinkButton } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SourceReferencePanel } from "@/components/SourceReferencePanel";
 import { CTASection } from "@/components/CTASection";
+import { EducateExpertCallout } from "@/components/EducateExpertCallout";
 import { serviceDetailCopy, services } from "@/content/platform";
 import { dictionary } from "@/content/site";
+import {
+  buildExpertHelpPath,
+  topicSlugForServicePackage,
+} from "@/lib/expert-help-routing";
 import { getLocale, locales } from "@/lib/i18n";
 
 type ServiceDetailPageProps = {
@@ -41,6 +51,15 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
   return {
     title: service.title[locale],
     description: service.summary[locale],
+    openGraph: {
+      images: [
+        {
+          url: `/api/og?title=${encodeURIComponent(service.title[locale])}&subtitle=${encodeURIComponent(service.summary[locale])}`,
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
   };
 }
 
@@ -57,10 +76,20 @@ export default async function ServiceDetailPage({
 
   const copy = dictionary[locale];
   const detailCopy = serviceDetailCopy[locale];
+  const linkedTopicSlug = topicSlugForServicePackage(service.slug);
+  const serviceUtm = {
+    utm_source: "housing_doctor_site",
+    utm_medium: "service_package",
+    utm_content: service.slug,
+  } as const;
 
   return (
     <>
-    <article className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
+    <article
+      className="mx-auto max-w-6xl px-6 py-16 lg:px-8"
+      data-testid="service-detail"
+      data-service-slug={service.slug}
+    >
       <Breadcrumbs
         locale={locale}
         crumbs={[
@@ -77,9 +106,9 @@ export default async function ServiceDetailPage({
             inverse
           />
           <LinkButton
-            href={`/${locale}/expert-help`}
+            href={buildExpertHelpPath(locale, linkedTopicSlug, serviceUtm)}
             variant="accent"
-            className="mt-8"
+            className="mt-8 transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
             size="lg"
           >
             {copy.nav.expertHelp}
@@ -142,9 +171,21 @@ export default async function ServiceDetailPage({
           ))}
         </ol>
       </Card>
+      <div className="mt-8 max-w-3xl">
+        <EducateExpertCallout
+          locale={locale}
+          compact
+          topicSlug={linkedTopicSlug ?? null}
+          utm={serviceUtm}
+        />
+      </div>
       <SourceReferencePanel locale={locale} content={service} />
     </article>
-    <CTASection locale={locale} />
+    <CTASection
+      locale={locale}
+      topicSlug={linkedTopicSlug ?? null}
+      utm={serviceUtm}
+    />
     </>
   );
 }

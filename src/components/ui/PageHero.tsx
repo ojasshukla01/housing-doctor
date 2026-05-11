@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module components/ui/PageHero
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -41,7 +47,7 @@ export function PageHero({
           {eyebrow ? (
             <p
               className={cn(
-                "inline-flex rounded-full px-4 py-2 text-sm font-bold shadow-sm",
+                "inline-flex rounded-full px-4 py-2 text-sm font-bold shadow-sm transition-colors duration-200",
                 inverse
                   ? "bg-white/10 text-blue-200"
                   : "bg-white text-blue-700",
@@ -52,7 +58,7 @@ export function PageHero({
           ) : null}
           <h1
             className={cn(
-              "mt-6 max-w-4xl text-4xl font-black tracking-tight text-balance sm:text-5xl lg:text-6xl",
+              "mt-6 max-w-4xl text-4xl font-black tracking-tight text-balance transition-colors duration-200 sm:text-5xl lg:text-6xl",
               inverse ? "text-white" : "text-slate-950",
             )}
           >

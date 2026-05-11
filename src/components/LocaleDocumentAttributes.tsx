@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module components/LocaleDocumentAttributes
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 "use client";
 
 import { useEffect } from "react";

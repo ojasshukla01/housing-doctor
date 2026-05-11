@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module components/ui/SectionHeader
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 

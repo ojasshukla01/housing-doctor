@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module components/ui/Breadcrumbs
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
 import type { Locale } from "@/lib/i18n";

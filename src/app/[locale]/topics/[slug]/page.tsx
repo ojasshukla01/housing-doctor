@@ -1,4 +1,9 @@
-import Link from "next/link";
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module app/[locale]/topics/[slug]/page
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -8,9 +13,14 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { SourceReferencePanel } from "@/components/SourceReferencePanel";
 import { CTASection } from "@/components/CTASection";
+import { EducateExpertCallout } from "@/components/EducateExpertCallout";
 import { dictionary, topics } from "@/content/site";
 import { getLocale, locales } from "@/lib/i18n";
-import { buildBreadcrumbSchema, buildHowToSchema } from "@/lib/jsonLd";
+import { buildBreadcrumbSchema, buildHowToSchema } from "@/lib/json-ld";
+import {
+  buildExpertHelpPath,
+  buildWhatsAppExpertPrefill,
+} from "@/lib/expert-help-routing";
 
 type TopicDetailPageProps = {
   params: Promise<{
@@ -42,6 +52,15 @@ export async function generateMetadata({ params }: TopicDetailPageProps) {
   return {
     title: topic.title[locale],
     description: topic.summary[locale],
+    openGraph: {
+      images: [
+        {
+          url: `/api/og?title=${encodeURIComponent(topic.title[locale])}&subtitle=${encodeURIComponent(topic.summary[locale])}`,
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
   };
 }
 
@@ -57,10 +76,19 @@ export default async function TopicDetailPage({ params }: TopicDetailPageProps) 
   const copy = dictionary[locale];
 
   const BASE_URL = "https://housing-doctor.com";
+  const topicAttribution = {
+    utm_source: "housing_doctor_site",
+    utm_medium: "topic_page",
+    utm_content: topic.slug,
+  } as const;
 
   return (
     <>
-    <article className="mx-auto max-w-5xl px-6 py-16 lg:px-8">
+    <article
+      className="mx-auto max-w-5xl px-6 py-16 lg:px-8"
+      data-testid="topic-detail"
+      data-topic-slug={topic.slug}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -101,6 +129,14 @@ export default async function TopicDetailPage({ params }: TopicDetailPageProps) 
           subtitle={topic.summary[locale]}
         />
       </Card>
+
+      <div className="mt-8">
+        <EducateExpertCallout
+          locale={locale}
+          topicSlug={topic.slug}
+          utm={topicAttribution}
+        />
+      </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <Card as="section" className="bg-blue-50">
@@ -150,19 +186,23 @@ export default async function TopicDetailPage({ params }: TopicDetailPageProps) 
           </div>
           <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
             <LinkButton
-              href={`/${locale}/expert-help`}
+              href={buildExpertHelpPath(locale, topic.slug, topicAttribution)}
               variant="accent"
             >
               {dictionary[locale].nav.expertHelp}
             </LinkButton>
             <span className="text-sm font-bold text-slate-400">or</span>
-            <WhatsAppButton locale={locale} size="md" />
+            <WhatsAppButton
+              locale={locale}
+              size="md"
+              prefillMessage={buildWhatsAppExpertPrefill(locale, topic.slug)}
+            />
           </div>
         </Card>
       </div>
       <SourceReferencePanel locale={locale} content={topic} />
     </article>
-    <CTASection locale={locale} />
+    <CTASection locale={locale} topicSlug={topic.slug} utm={topicAttribution} />
     </>
   );
 }

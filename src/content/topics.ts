@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module content/topics
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 
 import type {
   SourceBackedContent,
@@ -31,7 +37,27 @@ export type Topic = SourceBackedContent & {
   documents: Record<Locale, string[]>;
   expertTypes: Record<Locale, string[]>;
 };
-export const topics: Topic[] = [
+
+/** Display / discovery order: typical CHS journey from registration through ongoing compliance and redevelopment. */
+const TOPICS_LIFECYCLE_ORDER: readonly string[] = [
+  "chs-formation-maharashtra",
+  "builder-handover-rera",
+  "deemed-conveyance",
+  "society-elections",
+  "statutory-registers-chs",
+  "nomination-transfer",
+  "accounts-audit",
+  "defaulter-recovery",
+  "structural-audit",
+  "redevelopment",
+];
+
+function topicLifecycleRank(slug: string): number {
+  const i = TOPICS_LIFECYCLE_ORDER.indexOf(slug);
+  return i === -1 ? TOPICS_LIFECYCLE_ORDER.length : i;
+}
+
+const topicsUnsorted: Topic[] = [
   {
     slug: "deemed-conveyance",
     ...sourceBacked("officially_sourced", [
@@ -450,90 +476,448 @@ export const topics: Topic[] = [
     },
   },
   {
+    slug: "builder-handover-rera",
+    ...sourceBacked("expert_review_required", [
+      {
+        sourceId: "rera-2016",
+        sections: ["Promoter obligations", "Association of allottees"],
+        relevance: {
+          en: "RERA sets expectations for promoter cooperation, handover documentation, and defect liability framing.",
+          mr: "RERA प्रमोटर सहकार्य, हस्तांतर कागदपत्रे आणि दोष जबाबदारीचा आराखडा स्पष्ट करते.",
+          hi: "RERA प्रमोटर सहयोग, हैंडओवर दस्तावेज़ और दोष देयता ढांचे निर्धारित करता है.",
+        },
+      },
+      {
+        sourceId: "mcs-act-1960",
+        sections: ["Society registration"],
+        relevance: {
+          en: "Co-operative society registration remains the gateway for the legal entity that receives conveyance and common areas.",
+          mr: "कन्व्हेअन्स आणि सामाईक जागा घेण्यासाठी सहकारी नोंदणी कायदेशीर घटक ठरते.",
+          hi: "कन्वेयंस और कॉमन एरिया लेने के लिए सहकारी पंजीकरण कानूनी इकाई है.",
+        },
+      },
+    ]),
+    title: {
+      en: "Builder handover to society (RERA checklist)",
+      mr: "बिल्डरकडून सोसायटीकडे हस्तांतर (RERA तपासयादी)",
+      hi: "बिल्डर से सोसायटी हैंडओवर (RERA चेकलिस्ट)",
+    },
+    summary: {
+      en: "From RWA/CHS formation through technical and financial handover to signing the handover deed — with a practical document checklist.",
+      mr: "RWA/CHS नोंदणीपासून तांत्रिक-आर्थिक हस्तांतरापर्यंत आणि हस्तांतर करारापर्यंत — कागदपत्र तपासयादीसह.",
+      hi: "RWA/CHS गठन से तकनीकी-वित्तीय हैंडओवर और हैंडओवर डीड तक — दस्तावेज़ चेकलिस्ट के साथ.",
+    },
+    whyItMatters: {
+      en: "Rushing signatures can leave the society with hidden defects, missing corpus, or weak title readiness for conveyance and future redevelopment.",
+      mr: "घाईने स्वाक्षरी केल्यास दोष, कॉर्पस कमी पडणे किंवा कन्व्हेअन्ससाठी कमकुवत तयारी सोसायटीवर राहू शकते.",
+      hi: "जल्दबाज़ी में हस्ताक्षर छुपे दोष, कॉर्पस की कमी या कन्वेयंस की कमजोर तैयारी छोड़ सकते हैं.",
+    },
+    steps: {
+      en: [
+        "Confirm society/RWA or CHS legal formation and registration with the Registrar (only a registered body should take over common areas and sign conveyance).",
+        "Hold the first general body and elect the managing committee.",
+        "Commission an independent structural/building audit before accepting a \"full and final\" satisfaction letter; map issues to RERA-style defect liability expectations with your lawyer.",
+        "Verify lifts (valid licences), DG, firefighting, STP/WTP, and utilities against brochures and approvals.",
+        "Record an asset inventory (fixed and movable) and condition-photograph common services.",
+        "Financial handover: confirm corpus/sinking fund credited to the society bank; audit interim maintenance collections and spends.",
+        "Collect no-dues proof for common-area electricity, water, property tax, and major vendor bills up to the handover cut-off.",
+        "Obtain property, legal, technical, and service document sets (OC/CC, plans, convey pathway documents, lift/fire/electrical certificates, AMCs).",
+        "Execute a handover deed listing documents/assets and clarifying that undisclosed pre-handover liabilities remain with the promoter/builder.",
+        "If promoter delays society formation, OC/CC, or conveyance, discuss statutory remedies including RERA authority complaints with counsel.",
+      ],
+      mr: [
+        "निबंधकाकडे सोसायटी/RWA किंवा CHS कायदेशीर नोंदणी झाली आहे ते सत्यापित करा.",
+        "पहिली सर्वसाधारण सभा घ्या आणि व्यवस्थापन समिती निवडा.",
+        "\"पूर्ण संतुष्टी\" पत्र स्वीकारण्यापूर्वी स्वतंत्र स्ट्रक्चरल/इमारत ऑडिट करा.",
+        "लिफ्ट परवाने, DG, आग, STP/WTP आणि उपयुक्तता तपासा.",
+        "मालमत्ता यादी आणि सामाईक सेवांचे छायाचित्र जतन करा.",
+        "कॉर्पस/सिंकिंग फंड सोसायटी खात्यात जमा — मध्यंतरी मेंटेनन्स अहवाल तपासा.",
+        "वीज, पाणी, मालमत्ता कर आणि प्रमुख विक्रेते यांच्या थकबाकी नसल्याचे दाखले घ्या.",
+        "OC/CC, नकाशे, कन्व्हेअन्स मार्ग, परवाने, AMC आदी कागदपत्रे जमा करा.",
+        "हस्तांतर करा हे कागदपत्रे/मालमत्ता नमूद करावेत आणि जुने दायित्व प्रमोटरकडे स्पष्ट करावेत.",
+        "प्रमोटर विलंब — RERA तक्रारीबाबत वकिलांचा सल्ला घ्या.",
+      ],
+      hi: [
+        "रजिस्ट्रार पर सोसायटी/RWA या CHS पंजीकरण पुष्टि करें।",
+        "पहली जनरल बॉडी और कमेटी चुनाव।",
+        "\"पूर्ण संतुष्टि\" पत्र से पहले स्वतंत्र स्ट्रक्चरल ऑडिट।",
+        "लिफ्ट लाइसेंस, DG, फायर, STP/WTP जांच।",
+        "संपत्ति सूचना और फोटो।",
+        "कॉर्पस/सिंकिंग फंड जमा — अंतरिम मेंटेनेंस लेखा जांच।",
+        "बिजली, पानी, कर, वेंडर नो-ड्यूज।",
+        "OC/CC, प्लान, कन्वेयंस दस्तावेज, प्रमाणपत्र, AMC।",
+        "हैंडओवर डीड में सूची और पूर्व-हैंडओवर देयता प्रमोटर पर।",
+        "विलंब पर RERA शिकायत — वकील से।",
+      ],
+    },
+    documents: {
+      en: [
+        "Occupancy and completion certificates, sanctioned plans, NA permission",
+        "Conveyance deed (or deemed conveyance readiness papers), parent lease, sale deeds",
+        "Lift licences, fire NOC, electrical inspector certificates, equipment warranties",
+        "AMC copies; vendor contact list",
+        "Handover deed and MC resolutions",
+      ],
+      mr: [
+        "ओसी/सीसी, मंजूर नकाशे, NA परवानगी",
+        "कन्व्हेअन्स करार किंवा डीम्ड तयारी, वाडपट्टा, करार",
+        "लिफ्ट, आग NOC, वीज प्रमाणपत्र, वॉरंटी",
+        "AMC, विक्रेता संपर्क",
+        "हस्तांतर करा व समिती ठराव",
+      ],
+      hi: [
+        "OC/CC, स्वीकृत नक्शे, NA",
+        "कन्वेयंस या डीम्ड तैयारी, लीज, सेल डीड",
+        "लिफ्ट, फायर NOC, इलेक्ट्रिकल, वारंटी",
+        "AMC, वेंडर सूची",
+        "हैंडओवर डीड, कमेटी प्रस्ताव",
+      ],
+    },
+    expertTypes: {
+      en: ["Society lawyer", "Structural engineer", "Chartered accountant", "Fire/lift compliance consultant"],
+      mr: ["सोसायटी वकील", "स्ट्रक्चरल इंजिनिअर", "चार्टर्ड अकाउंटंट", "आग/लिफ्ट तज्ञ"],
+      hi: ["सोसायटी वकील", "स्ट्रक्चरल इंजीनियर", "CA", "फायर/लिफ्ट सलाहकार"],
+    },
+    lastReviewedAt: "2026-05-07",
+    reviewNote: {
+      en: "Practitioner checklist from housing consultants (May 2026). Verify RERA and state-rule thresholds, timelines, fees, and forms with current law and your sale agreement.",
+      mr: "गृह सल्लागारांची तपासयादी (मे २०२६). RERA व राज्य नियमांमधील मुदती, फी आणि नमुने सध्याच्या कायद्यानुसार व करारानुसार पडताळा.",
+      hi: "आवास सलाहकार चेकलिस्ट (मई 2026)। RERA और राज्य नियमों की सीमाएं, समय, फीस और फॉर्म वर्तमान कानून व बिक्री अनुबंध से जांचें।",
+    },
+  },
+  {
+    slug: "chs-formation-maharashtra",
+    ...sourceBacked("expert_review_required", [
+      {
+        sourceId: "mcs-act-1960",
+        sections: ["Registration", "Promoter committee"],
+        relevance: {
+          en: "Maharashtra Co-operative Societies Act frames registration and society administration once formed.",
+          mr: "महाराष्ट्र सहकारी संस्था कायदा नोंदणी व प्रशासनाचा आधार देतो.",
+          hi: "महाराष्ट्र सहकारी अधिनियम पंजीकरण और प्रशासन का आधार।",
+        },
+      },
+      {
+        sourceId: "maha-model-bylaws-2014",
+        sections: ["Standard promoter-stage processes"],
+        relevance: {
+          en: "Model bye-laws illustrate common governance structures after registration.",
+          mr: "नोंदणीनंतर गव्हर्नन्ससाठी मॉडेल बायलॉज दाखवतात.",
+          hi: "पंजीकरण के बाद शासन के लिए मॉडल बायलॉज।",
+        },
+      },
+    ]),
+    title: {
+      en: "Forming a co-operative housing society (Maharashtra-style)",
+      mr: "सहकारी गृहनिर्माण संस्था नोंदणी (महाराष्ट्र धोरण)",
+      hi: "सहकारी हाउसिंग सोसायटी गठन (महाराष्ट्र शैली)",
+    },
+    summary: {
+      en: "Chief promoter, name reservation, promoter bank account, Form A file, Registrar scrutiny, and first GBM within months of registration.",
+      mr: "मुख्य प्रमोटर, नाव आरक्षण, बँक खाते, फॉर्म A दाखल, निबंधक तपासणी व नोंदणीनंतर पहिली सर्वसाधारण सभा.",
+      hi: "मुख्य प्रमोटर, नाम आरक्षण, बैंक खाता, फॉर्म ए, रजिस्ट्रार जांच, पंजीकरण के बाद पहली सभा.",
+    },
+    whyItMatters: {
+      en: "Without registration, residents cannot sign conveyance, collect corpus legally, or run a compliant managing committee.",
+      mr: "नोंदणीशिवाय कन्व्हेअन्स, कॉर्पस जमा किंवा पात्र समिती चालवणे कठीण.",
+      hi: "बिना पंजीकरण कन्वेयंस, कॉर्पस या वैध कमेटी संभव नहीं।",
+    },
+    steps: {
+      en: [
+        "Call the first promoter owners' meeting, pass a resolution to form a CHS, and elect a chief promoter.",
+        "Apply for three alternative society names at the District/Assistant Registrar and obtain a reservation letter.",
+        "Open the proposed society bank account; collect share capital/admission fee per Registrar directions and obtain the bank balance certificate.",
+        "Compile Form A (multiple copies), model bye-laws, member promoter table, 7/12/property card, OC/CC, approved plans, affidavits (chief promoter + builder), and fee challan.",
+        "Submit the registration file for scrutiny; respond to site visits or hearing notices.",
+        "On receiving the registration certificate, convene the first general meeting within the prescribed window, elect committee office-bearers, and start statutory registers.",
+        "If the builder will not cooperate on documents, discuss non-cooperation proceedings with your lawyer.",
+      ],
+      mr: [
+        "पहिली प्रमोटर सभा, ठराव, मुख्य प्रमोटर निवड.",
+        "तीन पर्यायी नावांसाठी निबंधकाकडे अर्ज; आरक्षण पत्र.",
+        "‘Proposed society’ बँक खाते; वाटप मूल्य व शुल्क जमा; शिल्लक प्रमाणपत्र.",
+        "फॉर्म A, बायलॉज, सभासद तक्ता, 7/12, OC/CC, नकाशे, शपथपत्र, फी चलन.",
+        "नोंदणी फाइल सादर; ठिकाण भेट/सुनावणीचे उत्तर.",
+        "नोंदणी प्रमाणपत्रानंतर पहिली सभा, समिती निवड, नोंदवही सुरू.",
+        "बिल्डर न सहकार्य — ‘नॉन-कोऑपरेशन’ पर्याय वकिलांशी.",
+      ],
+      hi: [
+        "पहली बैठक, प्रस्ताव, मुख्य प्रमोटर।",
+        "तीन नाम विकल्प, आरक्षण पत्र।",
+        "प्रस्तावित खाता, शेयर/फीस, बैलेंस सर्टिफिकेट।",
+        "फॉर्म A, बायलॉज, सदस्य तालिका, 7/12, OC/CC, नक्शे, शपथ पत्र, फीस।",
+        "फाइल जमा, जवाब।",
+        "सर्टिफिकेट के बाद पहली सभा, कमेटी, रजिस्टर।",
+        "बिल्डर असहयोग — वकील से।",
+      ],
+    },
+    documents: {
+      en: ["Name reservation letter", "Form A set", "Model bye-laws", "Promoter members list", "Bank balance certificate", "7/12 or property card", "OC/CC", "Approved plans", "Affidavits", "Registration fee challan"],
+      mr: ["नाव आरक्षण पत्र", "फॉर्म A", "मॉडेल बायलॉज", "प्रमोटर यादी", "बँक शिल्लक प्रमाणपत्र", "7/12 किंवा प्रॉपर्टी कार्ड", "OC/CC", "मंजूर नकाशे", "शपथपत्र", "फी चलन"],
+      hi: ["नाम आरक्षण", "फॉर्म A", "मॉडल बायलॉज", "प्रमोटर सूची", "बैंक बैलेंस", "7/12", "OC/CC", "नक्शे", "शपथ पत्र", "फीस चलान"],
+    },
+    expertTypes: {
+      en: ["Society formation consultant", "Co-operative department liaison", "Society lawyer", "Chartered accountant"],
+      mr: ["नोंदणी सल्लागार", "सहकार विभाग संपर्क", "वकील", "चार्टर्ड अकाउंटंट"],
+      hi: ["फॉर्मेशन कंसल्टेंट", "सहकार विभाग", "वकील", "CA"],
+    },
+    lastReviewedAt: "2026-05-07",
+    reviewNote: {
+      en: "Practitioner checklist from housing consultants (May 2026). Verify minimum promoters, name reservation, Form A set, and fee amounts with the current registrar circulars for your district.",
+      mr: "गृह सल्लागारांची तपासयादी (मे २०२६). किमान प्रमोटर, नाव आरक्षण, फॉर्म A संच व फी रक्कम जिल्हा निबंधक परिपत्रकानुसार पडताळा.",
+      hi: "आवास सलाहकार चेकलिस्ट (मई 2026)। न्यूनतम प्रमोटर, नाम आरक्षण, फॉर्म A सेट और शुल्क जिला रजिस्ट्रार सर्कुलर से जांचें।",
+    },
+  },
+  {
+    slug: "statutory-registers-chs",
+    ...sourceBacked("expert_review_required", [
+      {
+        sourceId: "maha-model-bylaws-2014",
+        sections: ["Registers", "Membership records"],
+        relevance: {
+          en: "Model bye-laws provide patterns for member registers, nominations, and records societies must maintain.",
+          mr: "सभासद नोंदी, नामनिर्देशन आणि राखावयाच्या नोंदींसाठी मॉडेल बायलॉज पॅटर्न देतात.",
+          hi: "सदस्य रिकॉर्ड और नॉमिनेशन के लिए मॉडल बायलॉज पैटर्न।",
+        },
+      },
+      {
+        sourceId: "mcs-act-1960",
+        sections: ["Inspection", "Records"],
+        relevance: {
+          en: "Co-operative law underpins statutory inspections and audit traceability.",
+          mr: "कायदेशीर तपासणी व ऑडिट मागोवा सहकार कायद्यावर आधारित.",
+          hi: "सहकारी कानून निरीक्षण और ऑडिट के लिए।",
+        },
+      },
+    ]),
+    title: {
+      en: "Statutory registers and how to update them",
+      mr: "कायदेशीर नोंदवही व अद्यतन प्रक्रिया",
+      hi: "वैधानिक रजिस्टर और अद्यतन",
+    },
+    summary: {
+      en: "Form I/Form J, share register, sinking fund, nominations, investments, minutes, and the MC resolution trail before you amend any book.",
+      mr: "फॉर्म I/J, शेअर नोंदी, सिंकिंग फंड, नामनिर्देशन, गुंतवणूक, मिनिट्स — पुस्तकात बदल करण्यापूर्वी समिती ठराव.",
+      hi: "फॉर्म I/J, शेयर, सिंकिंग फंड, नॉमिनेशन, निवेश, मिनट — बदल से पहले कमेटी प्रस्ताव।",
+    },
+    whyItMatters: {
+      en: "Registers are prima facie evidence in disputes and are open to Registrar or auditor inspection; informal edits create personal liability for office-bearers.",
+      mr: "वादात नोंदी पुरावा; निबंधक/ऑडिटर तपासू शकतात; अनौपचारिक बदल जबाबदारी वाढवतात.",
+      hi: "विवादों में सबूत; रजिस्ट्रार/ऑडिटर जांच; गैर-औपचारिक बदल जोखिम।",
+    },
+    steps: {
+      en: [
+        "Maintain Form I (register of members), Form J (member list), share register, sinking fund register, nomination register, investment register, minute books, property register, audit notes, and loan register as applicable.",
+        "Whenever a record must change, collect the primary proof (registered sale deed/Index II, nomination form, death certificate/legal heir set).",
+        "Place the proposal before the managing committee; pass a resolution with number and date.",
+        "Update Form I serials or transfer blocks; endorse the reverse of the share certificate with transferee, transfer date, resolution reference; sign with chairperson, secretary, committee member, and society seal.",
+        "Update Form J in chronological order; adjust billing software and issue admission letters; retain photocopies.",
+        "Never use white-out: strike a single line through errors, write the correction, and initial.",
+      ],
+      mr: [
+        "फॉर्म I, J, शेअर, सिंकिंग, नामनिर्देशन, गुंतवणूक, मिनिट्स, मालमत्ता, ऑडिट, कर्ज नोंदी ठेवा.",
+        "बदलासाठी विक्री नोंदी/नामनिर्देशन/वारसा पुरावा गोळा करा.",
+        "समोर सादर करून समिती ठराव क्रमांक व तारीख.",
+        "फॉर्म I अद्यतन; शेअर प्रमाणपत्र पाठ टिपण; स्वाक्षरी व शिक्का.",
+        "फॉर्म J क्रमाने; बिलिंग सॉफ्टवेअर, प्रवेश पत्र, प्रती ठेवा.",
+        "व्हाइट-आउट नका; रेष काढून दुरुस्ती व सही.",
+      ],
+      hi: [
+        "फॉर्म I, J, शेयर, सिंकिंग, नॉमिनेशन, निवेश, मिनट, संपत्ति, ऑडिट, लोन।",
+        "बिक्री/नॉमिनेशन/वारस प्रमाण।",
+        "कमेटी प्रस्ताव संख्या-तारीख।",
+        "फॉर्म I; शेयर प्रमाणपत्र पीठ टिप्पणी; हस्ताक्षर मुहर।",
+        "फॉर्म J; बिलिंग, प्रवेश पत्र, कॉपी।",
+        "व्हाइट-आउट नहीं; कट करके सुधार, हस्ताक्षर।",
+      ],
+    },
+    documents: {
+      en: ["Form I and J binders", "Share certificates", "Nomination forms", "MC minutes with resolutions", "Sale deed / Index II copies"],
+      mr: ["फॉर्म I व J फाइल", "शेअर प्रमाणपत्रे", "नामनिर्देशन अर्ज", "ठराव असलेली मिनिट्स", "विक्री नोंदी प्रती"],
+      hi: ["फॉर्म I व J", "शेयर सर्टिफिकेट", "नॉमिनेशन", "प्रस्ताव वाले मिनट", "बिक्री नोंद कॉपी"],
+    },
+    expertTypes: {
+      en: ["Society secretary trainer", "Co-operative auditor", "Society lawyer"],
+      mr: ["सचिव प्रशिक्षक", "सहकारी ऑडिटर", "वकील"],
+      hi: ["सचिव ट्रेनर", "सहकारी ऑडिटर", "वकील"],
+    },
+    lastReviewedAt: "2026-05-07",
+    reviewNote: {
+      en: "Practitioner checklist from housing consultants (May 2026). Use your state’s prescribed register formats (Form I/J, etc.) and follow Registrar guidance for corrections and endorsements.",
+      mr: "गृह सल्लागारांची तपासयादी (मे २०२६). राज्याने निर्धारित नोंदीचे नमुने व दुरुस्ती/टिपणांसाठी निबंधक मार्गदर्शक वापरा.",
+      hi: "आवास सलाहकार चेकलिस्ट (मई 2026)। अपने राज्य के निर्धारित रजिस्टर (फॉर्म I/J आदि) और सुधार/स्वीकृति के लिए रजिस्ट्रार दिशानिर्देश अपनाएं।",
+    },
+  },
+  {
     slug: "society-elections",
-    ...sourceBacked("officially_sourced", [
+    ...sourceBacked("expert_review_required", [
       {
         sourceId: "mcs-act-1960",
         sections: ["Section 73", "Section 73A", "Section 73B", "Section 74", "Section 75"],
         relevance: {
-          en: "MCS Act sections on election to committee, disqualifications, and term limits for cooperative society managing committees.",
-          mr: "सहकारी संस्था व्यवस्थापन समितीसाठी निवडणूक, अपात्रता आणि मुदतीवरील MCS कायद्याचे विभाग.",
-          hi: "सहकारी समिति के लिए चुनाव, अयोग्यता और कार्यकाल सीमा पर MCS अधिनियम की धाराएं.",
+          en: "MCS Act frames committee elections, disqualifications, terms, and the statutory backbone that SCEA / returning-officer processes must follow.",
+          mr: "MCS कायदा समिती निवडणूक, अपात्रता व मुदतीचा कायदेशीर पाया ठरवतो — SCEA / परत अधिकारी प्रक्रिया याच अनुषंगाने.",
+          hi: "MCS अधिनियम कमेटी चुनाव, अयोग्यता और कार्यकाल तय करता है — SCEA / रिटर्निंग अधिकारी प्रक्रिया इसी के अनुरूप।",
         },
       },
       {
         sourceId: "mcs-election-rules-2014",
-        sections: ["Rule 4 – Election notice", "Rule 6 – Voter list", "Rule 9 – Nomination", "Rule 12 – Conduct of election", "Rule 16 – Election return"],
+        sections: [
+          "Election programme",
+          "Voter list publication",
+          "Nomination and scrutiny",
+          "Polling and counting",
+          "Result and returns",
+        ],
         relevance: {
-          en: "Procedural rules for conducting managing committee elections in Maharashtra cooperative housing societies.",
-          mr: "महाराष्ट्र सहकारी गृहनिर्माण संस्थांमध्ये व्यवस्थापन समिती निवडणूक आयोजित करण्याचे प्रक्रियात्मक नियम.",
-          hi: "महाराष्ट्र सहकारी हाउसिंग सोसायटियों में प्रबंध समिति चुनाव आयोजित करने के प्रक्रियात्मक नियम.",
+          en: "Maharashtra (Election to Committee) Rules, 2014 set the baseline timetable for notices, voter lists, nominations, polling, and returns — confirm amendments and 2026 circulars with your election counsel.",
+          mr: "२०१४ चे निवडणूक नियम नोटिस, मतदार यादी, नामनिर्देशन, मतदान व रिटर्नसाठी पाया देतात — २०२६ परिपत्रके वकिलांशी पडताळा.",
+          hi: "2014 चुनाव नियम नोटिस, मतदाता सूची, नामांकन, मतदान और रिटर्न का आधार तय करते हैं — 2026 संशोधन/परिपत्रक वकील से जांचें।",
         },
       },
       {
         sourceId: "maha-model-bylaws-2014",
         sections: ["Bye-law 115", "Bye-law 116", "Bye-law 117", "Bye-law 118"],
         relevance: {
-          en: "Model bye-law provisions on committee composition, election process, and term of office for cooperative housing societies.",
-          mr: "सहकारी गृहनिर्माण संस्थांसाठी समिती रचना, निवडणूक प्रक्रिया आणि कार्यकाल संबंधी मॉडेल बायलॉज.",
-          hi: "सहकारी हाउसिंग सोसायटियों के लिए समिति संरचना, चुनाव प्रक्रिया और कार्यकाल पर मॉडल बायलॉज.",
+          en: "Registered bye-law clauses on committee strength, reservation categories, and internal office-bearer selection still bind the society alongside election rules.",
+          mr: "नोंदणीकृत बायलॉजमधील समिती संख्या, आरक्षण व आतील पदाधिकारी निवड नियमांबरोबर लागू राहतात.",
+          hi: "पंजीकृत बायलॉज में समिति आकार, आरक्षण और आंतरिक पदाधिकारी चयन नियम चुनाव नियमों के साथ लागू रहते हैं।",
         },
       },
     ]),
+    lastReviewedAt: "2026-05-06",
+    reviewNote: {
+      en: "Housing-election consultant notes (May 2026): timelines, form names (e.g. Form 10A / Form 15), and eligibility reframes must be verified against the current Gazette amendments, SCEA directions, and district co-operative circulars before filing.",
+      mr: "गृह निवडणूक सल्लागार नोंदी (मे २०२६): कालमर्यादा, फॉर्म नावे व पात्रता — अध्ययापत्र, SCEA आदेश व जिल्हा परिपत्रकांनुसार वकिलांशी पडताळा.",
+      hi: "आवास चुनाव सलाह (मई 2026): समय, फॉर्म नाम और पात्रता — वर्तमान Gazette/SCEA/जिला परिपत्रक वकील से पुष्टि करें।",
+    },
     title: {
-      en: "Society elections and managing committee",
-      mr: "सोसायटी निवडणूक आणि व्यवस्थापन समिती",
-      hi: "सोसायटी चुनाव और प्रबंध समिति",
+      en: "CHS managing committee election (Maharashtra, SCEA process)",
+      mr: "गृहनिर्माण संस्था व्यवस्थापन समिती निवडणूक (महाराष्ट्र, SCEA प्रक्रिया)",
+      hi: "CHS प्रबंध समिति चुनाव (महाराष्ट्र, SCEA प्रक्रिया)",
     },
     summary: {
-      en: "How Maharashtra housing societies conduct managing committee elections — eligibility, notice, voter lists, nomination, polling, and filing the election return.",
-      mr: "महाराष्ट्र गृहनिर्माण संस्थांमध्ये व्यवस्थापन समिती निवडणूक कशी होते — पात्रता, नोटिस, मतदार यादी, नामनिर्देशन, मतदान आणि निवडणूक रिटर्न.",
-      hi: "महाराष्ट्र हाउसिंग सोसायटियों में प्रबंध समिति चुनाव कैसे होते हैं — योग्यता, नोटिस, मतदाता सूची, नामांकन, मतदान और चुनाव रिटर्न.",
+      en: "Phased roadmap from SCEA notification and voter-list objections through RO nominations, polling (paper or certified digital), results, first meeting, and handover — with 2026 practice notes your lawyer should validate.",
+      mr: "SCEA सूचना, मतदार यादी आक्षेप, RO नामनिर्देशन, मतदान (कागद/डिजिटल), निकाल, पहिली सभा व हस्तांतर — २०२६ नोंदी वकिलांशी पडताळा.",
+      hi: "SCEA सूचना से मतदाता सूची आपत्ति, RO नामांकन, मतदान (कागज/डिजिटल), परिणाम, पहली बैठक और हैंडओवर तक — 2026 बिंदु वकील से सत्यापित करें।",
     },
     whyItMatters: {
-      en: "A properly elected managing committee is the legal governing body of the society. Without a valid election, the committee cannot legally authorise resolutions, sign contracts, or represent the society. Overdue elections can invite disputes, court orders, and administrator appointments by the Registrar.",
-      mr: "योग्यरीत्या निवडलेली व्यवस्थापन समिती ही सोसायटीचे कायदेशीर शासन मंडळ असते. वैध निवडणुकीशिवाय समिती ठराव मंजूर करणे, करार करणे किंवा सोसायटीचे प्रतिनिधित्व करणे कायदेशीरदृष्ट्या करू शकत नाही. थकलेल्या निवडणुका वाद, न्यायालयाचे आदेश आणि निबंधकाद्वारे प्रशासक नियुक्तीस कारणीभूत ठरू शकतात.",
-      hi: "ठीक से चुनी गई प्रबंध समिति सोसायटी का कानूनी शासकीय निकाय होती है. वैध चुनाव के बिना समिति कानूनी रूप से प्रस्ताव पारित करने, अनुबंध पर हस्ताक्षर करने या सोसायटी का प्रतिनिधित्व नहीं कर सकती. विलंबित चुनाव विवाद, अदालती आदेश और रजिस्ट्रार द्वारा प्रशासक नियुक्ति को आमंत्रित कर सकते हैं.",
+      en: "Elections now run under co-operative election authority oversight in addition to Registrar filing. Sloppy voter lists, missed SCEA intimation, or informal polling can void results and freeze banking and contracts.",
+      mr: "निवडणूका आता निबंधक फाइलिंगबरोबरच निवडणूक प्राधिकरण देखरेखीखाली; अपूर्ण यादी किंवा अनौपचारिक मतदान निकाल रद्द किंवा बँकिंग अडचणी आणू शकते.",
+      hi: "चुनाव अब रजिस्ट्रार के साथ चुनाव प्राधिकरण की देखरेख में चलते हैं; लापरवाह मतदाता सूची या अनौपचारिक मतदान परिणाम रद्द या बैंकिंग जमा कर सकते हैं.",
     },
     steps: {
       en: [
-        "Confirm the current committee term expiry date from your registered bye-laws and appointment records.",
-        "Form an Election Committee of at least 3 members who are not standing for election.",
-        "Prepare the updated voter list (all members in good standing) and display it at the society notice board at least 21 days before election date.",
-        "Issue the election notice specifying date, time, venue, and nomination forms — serve notice as required under MCS Election Rules 2014.",
-        "Accept nominations, scrutinise eligibility (no arrears, not disqualified under Section 73A), display candidates list.",
-        "Conduct the election by secret ballot or show of hands as per bye-laws; announce results the same day.",
-        "File the election return with the Registrar of Co-operative Societies within the prescribed period (typically 15 days).",
+        "Phase 1 — Outgoing committee intimates the State Co-operative Election Authority (SCEA) that the managing committee term is ending (consultants cite roughly six months ahead; lock the exact rule and form pack with your RO or election lawyer).",
+        "Phase 1 — Prepare provisional voter list covering primary and associate members; consultant note: voting eligibility is framed around registered members not in default (legacy “active member” voting tests — confirm against current Gazette text).",
+        "Phase 1 — Display the provisional list about 15 days for objections; members may clear maintenance dues to move off the defaulter bracket; publish final voter list and forward to the SCEA / appointed Returning Officer (RO).",
+        "Phase 2 — RO issues formal election notice with schedule, reserved seat categories (General / Women / SC-ST / OBC etc.), and venue.",
+        "Phase 2 — Accept nominations; associate members must attach Form 10A (primary member NOC) with their papers.",
+        "Phase 2 — Scrutiny: typical disqualifiers include dues in default beyond about three months, statutory disqualifications (for example family-size or moral-turpitude offences — verify cut-off dates and sections with counsel), then publish valid nominations.",
+        "Phase 2 — Keep a withdrawal window (often about 15 days) before freezing the candidate field.",
+        "Phase 3 — If aspirants equal vacant seats, declare them elected uncontested; otherwise hold poll (paper ballot or STQC-certified digital platform only if your authority permits it).",
+        "Phase 3 — On poll day, voters establish identity via share certificate and / or prescribed photo ID; count immediately and have the RO issue the statutory result instrument (consultants reference Form 15 — confirm numbering with the official checklist).",
+        "Phase 4 — Within about 15 days of declaring results, RO convenes the first meeting of elected committee members who then choose Chairman, Secretary, and Treasurer from among themselves.",
+        "Phase 4 — Prior committee must hand over records, funds, and keys within about 15 days from that first meeting.",
+        "2026 practice checklist — One member, one seat: if someone is declared in overlapping categories, they resign one seat in writing to the Registrar within about 15 days.",
+        "2026 practice checklist — Mid-term vacancy: fill within about one month through nomination in a meeting presided by the state-authorised officer template (confirm your district circular).",
+        "2026 practice checklist — Where mandated, upload election meeting minutes to the state co-operative portal so the new committee’s authority is digitally traceable.",
       ],
       mr: [
-        "तुमच्या नोंदणीकृत बायलॉज आणि नियुक्ती नोंदींवरून सध्याच्या समितीची मुदत संपण्याची तारीख तपासा.",
-        "निवडणुकीत उभे नसलेल्या किमान 3 सभासदांची निवडणूक समिती स्थापन करा.",
-        "अद्ययावत मतदार यादी (चांगल्या स्थितीतील सर्व सभासद) तयार करा आणि निवडणुकीच्या तारखेच्या किमान 21 दिवस आधी सोसायटीच्या नोटिस बोर्डवर लावा.",
-        "MCS निवडणूक नियम 2014 नुसार तारीख, वेळ, ठिकाण आणि नामनिर्देशन अर्जासह निवडणूक नोटिस जारी करा.",
-        "नामनिर्देशन स्वीकारा, पात्रता तपासा (थकबाकी नाही, कलम 73A अंतर्गत अपात्र नाही), उमेदवार यादी प्रदर्शित करा.",
-        "बायलॉजनुसार गुप्त मतपत्रिका किंवा हात उचलून निवडणूक घ्या; त्याच दिवशी निकाल जाहीर करा.",
-        "विहित कालावधीत (साधारणपणे 15 दिवस) सहकारी संस्थांच्या निबंधकाकडे निवडणूक रिटर्न दाखल करा.",
+        "टप्पा १ — जाणारी समिती राज्य सहकारी निवडणूक प्राधिकरणास (SCEA) समितीचा कार्यकाल संपत आहे हे सांगते (सल्लागार सुमारे सहा महिने अगोदर; अचूक नमुना व नियम RO किंवा वकिलांकडे निश्चित करा).",
+        "टप्पा १ — प्राथमिक व सहयोगी सभासदांची तात्पुरती मतदार यादी; सल्लागार नोंद: मतदानासाठी नोंदणीकृत व थकबाकीशिवाय (जुने “सक्रिय सभासद” मापदंड — सध्याच्या राजपत्राशी पडताळा).",
+        "टप्पा १ — तात्पुरती यादी सुमारे 15 दिवस दाखवा; आक्षेप; देखभाल फी भरून थकबाकी दूर केल्यास बाहेर पडता येते; अंतिम यादी SCEA/नियुक्त परत अधिकारी (RO) यांना पाठवा.",
+        "टप्पा २ — RO अधिकृत निवडणूक नोटिस जारी करतो: वेळापत्रक, आरक्षित जागा, ठिकाण.",
+        "टप्पा २ — नामनिर्देशन; सहयोगी सभासदांनी फॉर्म 10A (प्राथमिकाचे NOC) जोडावे.",
+        "टप्पा २ — तपासणी: अपात्रतेची उदाहरणे — सुमारे तीन महिन्यांपेक्षा जास्त थकबाकी, कायदेशीर अपात्रता (उदा. मुलांची संख्या / नैतिक अपराध — कटऑफ तारखा वकिलांशी), मग वैध यादी.",
+        "टप्पा २ — माघारीचा कालावधी (साधारण सुमारे 15 दिवस).",
+        "टप्पा ३ — उमेदवार = जागा असल्यास निर्विरोध; नाहीतर मतदान (कागद किंवा STQC प्रमाणित डिजिटल प्लॅटफॉर्म).",
+        "टप्पा ३ — मतदानादिवशी ओळख — शेअर प्रमाणपत्र व/किंवा फोटो ID; तात्काळ मोजणी; RO कडून निकालाचे अधिकृत स्वरूप (फॉर्म 15 — अधिकृत सूचीने खात्री करा).",
+        "टप्पा ४ — निकाल जाहीर झाल्यानंतर सुमारे 15 दिवसांत पहिली सभा; समिती सदस्यांमधून चेअरमन, सचिव, खजिनदार निवड.",
+        "टप्पा ४ — जुनी समिती पहिल्या सभेपासून सुमारे 15 दिवसांत नोंदी, निधी, चाव्या हस्तांतरित करते.",
+        "२०२६ तपासयादी — एक सदस्य, एक जागा; दोन प्रवर्गात निवड झाल्यास सुमारे 15 दिवसात एक जागा निबंधकास लेखी सोडते.",
+        "२०२६ तपासयादी — मधली रिक्तता — राज्य अधिकृत अधिकाऱ्याच्या अध्यक्षतेखाली सुमारे एका महिन्यात नामनिर्दान (जिल्हा परिपत्रक पडताळा).",
+        "२०२६ तपासयादी — आवश्यक असल्यास निवडणुकीच्या सभेच्या मिनिटे राज्य सहकार पोर्टलवर अपलोड.",
       ],
       hi: [
-        "पंजीकृत बायलॉज और नियुक्ति रिकॉर्ड से मौजूदा समिति की कार्यकाल समाप्ति तिथि की पुष्टि करें.",
-        "चुनाव में खड़े न होने वाले कम से कम 3 सदस्यों की चुनाव समिति बनाएं.",
-        "अपडेटेड मतदाता सूची (सभी सक्रिय सदस्य) तैयार करें और चुनाव की तारीख से कम से कम 21 दिन पहले सोसायटी नोटिस बोर्ड पर प्रदर्शित करें.",
-        "MCS चुनाव नियम 2014 के तहत तारीख, समय, स्थान और नामांकन फॉर्म के साथ चुनाव नोटिस जारी करें.",
-        "नामांकन स्वीकार करें, पात्रता जांचें (बकाया नहीं, धारा 73A के तहत अयोग्य नहीं), उम्मीदवार सूची प्रदर्शित करें.",
-        "बायलॉज के अनुसार गुप्त मतपत्र या हाथ उठाकर चुनाव करें; उसी दिन परिणाम घोषित करें.",
-        "निर्धारित अवधि (आमतौर पर 15 दिन) के भीतर सहकारी समितियों के रजिस्ट्रार के पास चुनाव रिटर्न दाखिल करें.",
+        "चरण 1 — पिछली समिति राज्य सहकारी चुनाव प्राधिकरण (SCEA) को कार्यकाल समाप्ति की सूचना देती है (लगभग छह महीने पहले सलाह; सटीक फॉर्म RO/वकील से तय करें).",
+        "चरण 1 — प्राथमिक व सहयोगी सदस्यों की अस्थायी मतदाता सूची; सलाह: मतदान पंजीकृत गैर-डिफॉल्ट सदस्यों पर (पुराना “सक्रिय सदस्य” — वर्तमान Gazette से जोड़ें).",
+        "चरण 1 — अस्थायी सूची लगभग 15 दिन प्रदर्शित; आपत्ति; रखरखाव शुल्क चुकाकर डिफॉल्ट से बाहर; अन्तिम सूची SCEA/नियुक्त RO को।",
+        "चरण 2 — RO औपचारिक चुनाव सूचना: कार्यक्रम, आरक्षित सीटें, स्थान।",
+        "चरण 2 — नामांकन; सहयोगी सदस्य फॉर्म 10A (प्राथमिक का NOC) संलग्न करें।",
+        "चरण 2 — जाँच: लगभग तीन माह से अधिक बकाया, वैधानिक अयोग्यता (संतान संख्या / नैतिक अपराध — कटऑफ वकील से), फिर वैध सूची।",
+        "चरण 2 — नाम वापसी खिड़की (अक्सर लगभग 15 दिन)।",
+        "चरण 3 — प्रत्याशी = सीटें तो निर्विरोध; वरना मतदान (कागज या STQC प्रमाणित डिजिटल)।",
+        "चरण 3 — मतदान दिवस: शेयर प्रमाणपत्र व/या फोटो ID; तुरंत गिनती; RO से परिणाम दस्तावेज़ (फॉर्म 15 — आधिकारिक सूची से)।",
+        "चरण 4 — परिणाम के लगभग 15 दिन के भीतर पहली बैठक; सदस्यों में से अध्यक्ष, सचिव, कोषाध्यक्ष।",
+        "चरण 4 — पुरानी समिति पहली बैठक के लगभग 15 दिन के भीतर अभिलेख, धनराशि, चाबियाँ सौंपे।",
+        "2026 — एक सदस्य एक सीट; दो वर्गों में विजय पर लगभग 15 दिन में एक सीट रजिस्ट्रार को लिखित।",
+        "2026 — मध्य कार्यकाल रिक्ति — राज्य प्राधिकृत अधिकारी की अध्यक्षता वाली बैठक में लगभग एक माह में नामांकन (जिला परिपत्र)।",
+        "2026 — आवश्यक हो तो चुनाव बैठक की मिनटें राज्य सहकार पोर्टल पर अपलोड।",
       ],
     },
     documents: {
-      en: ["Voter list (member register)", "Election notice", "Nomination forms", "Candidate eligibility declaration", "Ballot papers", "Counting sheet", "Election return (filed with Registrar)", "Committee appointment letter"],
-      mr: ["मतदार यादी (सभासद नोंदणी)", "निवडणूक नोटिस", "नामनिर्देशन अर्ज", "उमेदवार पात्रता घोषणा", "मतपत्रिका", "मोजणी पत्रक", "निवडणूक रिटर्न (निबंधकाकडे दाखल)", "समिती नियुक्ती पत्र"],
-      hi: ["मतदाता सूची (सदस्य रजिस्टर)", "चुनाव नोटिस", "नामांकन फॉर्म", "उम्मीदवार पात्रता घोषणा", "मतपत्र", "मतगणना शीट", "चुनाव रिटर्न (रजिस्ट्रार के पास दाखिल)", "समिति नियुक्ति पत्र"],
+      en: [
+        "SCEA / Registrar intimation pack for committee term expiry",
+        "Provisional and final voter lists with objection register",
+        "RO election programme & category-wise seat matrix",
+        "Nomination papers, Form 10A (associate NOC), withdrawal letters",
+        "Scrutiny notes & grounds of rejection",
+        "Ballot papers or STQC-certified e-poll vendor audit trail",
+        "Counting sheets and Form 15 (or equivalent final return)",
+        "First meeting notice, minutes, office-bearer election resolution",
+        "Handover memo (records, keys, bank mandates)",
+        "Portal upload receipts for minutes / election filings (where required)",
+      ],
+      mr: [
+        "समिती मुदत संपण्याची SCEA/निबंधक सूचना संच",
+        "तात्पुरती व अंतिम मतदार यादी व आक्षेप नोंदी",
+        "RO निवडणूक कार्यक्रम व प्रवर्गानुसार जागा तक्ता",
+        "नामनिर्देशन कागदी, फॉर्म 10A, माघारी पत्रे",
+        "तपासणी नोंदी व नाकारण्याची कारणे",
+        "मतपत्रिका किंवा STQC ई-मतदान ऑडिट ट्रेल",
+        "मोजणी पत्रके व फॉर्म 15 (किंवा समतुल्य अंतिम रिटर्न)",
+        "पहिल्या सभेची नोटिस, मिनिटे, पदाधिकारी ठराव",
+        "हस्तांतर नोंद (नोंदी, चाव्या, बँक मंडेट)",
+        "पोर्टल अपलोड पावती (जिथे आवश्यक)",
+      ],
+      hi: [
+        "समिति कार्यकाल समाप्ति हेतु SCEA/रजिस्ट्रार सूचना पैकेज",
+        "अस्थायी व अंतिम मतदाता सूची व आपत्ति रजिस्टर",
+        "RO चुनाव कार्यक्रम व वर्गवार सीट मैट्रिक्स",
+        "नामांकन पत्र, फॉर्म 10A, वापसी पत्र",
+        "जाँच नोट व अस्वीकृति आधार",
+        "मतपत्र या STQC ई-मतदान ऑडिट ट्रेल",
+        "गणना पत्रक व फॉर्म 15 (या समकक्ष अंतिम रिटर्न)",
+        "पहली बैठक सूचना, मिनट, पदाधिकारी प्रस्ताव",
+        "हैंडओवर मेमो (अभिलेख, चाबियाँ, बैंक मैंडेट)",
+        "पोर्टल अपलोड रसीद (जहाँ आवश्यक)",
+      ],
     },
     expertTypes: {
-      en: ["Election officer (appointed by Registrar)", "Society lawyer", "Society secretary consultant"],
-      mr: ["निवडणूक अधिकारी (निबंधकाने नियुक्त)", "सोसायटी वकील", "सोसायटी सचिव सल्लागार"],
-      hi: ["चुनाव अधिकारी (रजिस्ट्रार द्वारा नियुक्त)", "सोसायटी वकील", "सोसायटी सचिव सलाहकार"],
+      en: [
+        "State-appointed Returning Officer panel",
+        "Co-operative election lawyer",
+        "Company secretary / compliance consultant for filings",
+        "Statutory auditor for handover certificates",
+      ],
+      mr: [
+        "राज्य नियुक्त परत अधिकारी पॅनेल",
+        "सहकारी निवडणूक वकील",
+        "फाइलिंगसाठी कंपनी सेक्रेटरी / अनुपालन सल्लागार",
+        "हस्तांतर प्रमाणपत्रांसाठी विधिमान लेखापाल",
+      ],
+      hi: [
+        "राज्य द्वारा नियुक्त रिटर्निंग अधिकारी पैनल",
+        "सहकारी चुनाव वकील",
+        "दाखिले हेतु कंपनी सचिव / अनुपालन सलाहकार",
+        "हैंडओवर प्रमाणपत्र हेतु विधिक लेखाकार",
+      ],
     },
   },
 ];
+
+export const topics: Topic[] = [...topicsUnsorted].sort(
+  (a, b) => topicLifecycleRank(a.slug) - topicLifecycleRank(b.slug)
+);
 

@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module app/[locale]/layout
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import { notFound } from "next/navigation";
 import { LocaleDocumentAttributes } from "@/components/LocaleDocumentAttributes";
 import { SiteFooter } from "@/components/SiteFooter";

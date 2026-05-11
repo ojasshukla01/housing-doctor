@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module app/not-found
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 import Link from "next/link";
 
 export default function RootNotFound() {

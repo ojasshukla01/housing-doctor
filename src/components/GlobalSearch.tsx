@@ -1,3 +1,9 @@
+/**
+ * @fileoverview Housing Doctor application source (see docs/CODE_CONVENTIONS.md).
+ * @module components/GlobalSearch
+ * SPDX-License-Identifier: LicenseRef-Proprietary
+ */
+
 "use client";
 
 import { useState, useMemo, useEffect, useRef } from "react";
@@ -36,7 +42,7 @@ export function GlobalSearch({ locale }: GlobalSearchProps) {
         id: `topic-${topic.slug}`,
         type: "topic",
         title: topic.title[locale],
-        summary: topic.summary[locale],
+        summary: topic.summary[locale] + " " + topic.whyItMatters[locale] + " " + topic.steps[locale].join(" "),
         href: `/${locale}/topics/${topic.slug}`,
       });
     });
@@ -155,6 +161,7 @@ export function GlobalSearch({ locale }: GlobalSearchProps) {
                   <li key={item.id}>
                     <Link
                       href={item.href}
+                      scroll={item.href.includes("#") ? true : false}
                       onClick={() => {
                         setIsOpen(false);
                         setQuery("");
