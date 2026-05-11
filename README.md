@@ -84,6 +84,8 @@ npm run build
 npm run test:e2e
 ```
 
+`npm run test:e2e` on **GitHub Actions** runs Chromium-only projects (see `playwright.config.ts`). For **Mobile Safari** and **Tablet** projects locally, run `npx playwright install webkit` once, then unset `CI` (or run in a normal shell).
+
 Contributors: [`docs/CONTRIBUTING.md`](./docs/CONTRIBUTING.md).
 
 **Naming, file headers, comments:** Not every historical file is retrofitted. See the **Adoption status** table in [`docs/CODE_CONVENTIONS.md`](./docs/CODE_CONVENTIONS.md).

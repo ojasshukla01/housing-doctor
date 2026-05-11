@@ -17,7 +17,9 @@
    - `npm run lint`
    - `npm test`
    - `npm run build`
-   - For UI flows: `npm run test:e2e` (or targeted `*.spec.ts`)
+   - For UI flows: `npm run test:e2e` (or targeted `*.spec.ts`). On CI, only **Chromium**
+     projects run (see `playwright.config.ts`). For **Mobile Safari** and **Tablet** locally,
+     run `npx playwright install webkit` first.
 5. Open a PR with:
    - **What** changed and **why**
    - **Risk** (data migration, auth, PII)
